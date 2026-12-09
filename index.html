@@ -244,7 +244,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 /* 結論カード：対応STEPの色ドット */
 .concl .card{position:relative}
 .concl .card::after{content:"";position:absolute;top:16px;right:16px;width:13px;height:13px;border-radius:50%;background:#0d9488}
-.concl .card.c3::after{background:#475569}
+.concl .card.c1::after{background:#db2777}
+.concl .card.c3::after{background:#7c3aed}
+.concl .card.c3::before{content:"";position:absolute;top:16px;right:34px;width:13px;height:13px;border-radius:50%;background:#ea580c}
 
 @media print{
   .bigpanel{background:#fff;margin:0;padding:0}
@@ -263,20 +265,20 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 </header>
 
 <div class="concl">
-<div class="card">
+<div class="card c1">
 <span class="num">結論 1</span>
-<h3>量は「多ければ良い」と証明されていない</h3>
-<p>ヒトで用量反応曲線は未確立。用量同士を直接比べたヒト試験はほぼありません。用量は発生量ではなく <b>FiH₂（実際に吸う濃度）×時間</b> で決まります。</p>
+<h3>効果は「証明済み」ではない</h3>
+<p>水素吸入器は医療機器ではなく、ヒトでの有効性は研究途上。だから誇大な売り方をしない。これが全ての前提です。</p>
 </div>
 <div class="card c2">
 <span class="num">結論 2</span>
-<h3>血中濃度は約20分で頭打ち</h3>
-<p>3〜4%吸入の実測では、血中水素は約20分でプラトーに達し、止めると数分〜十数分で下がります（Ono 2012）。長く吸っても「ピーク」は上がりません。</p>
+<h3>発生量の数字は鵜呑みにしない</h3>
+<p>多ければ良いと証明されておらず、血中濃度は約20分で頭打ち。しかも各社の数字は定義（純水素か、酸素との混合総量か）がバラバラで単純比較できません。</p>
 </div>
 <div class="card c3">
 <span class="num">結論 3</span>
-<h3>発生量の数字は各社で定義が違う</h3>
-<p>純水素量の表示と、水素＋酸素の混合ガス総量の表示が混在します。カタログの数字の大小だけでは比べられません。</p>
+<h3>選ぶ基準は「量」より「方式と続けやすさ」</h3>
+<p>発生方式（自社ETERNAはPEM式で、水素と酸素を分離する）、メンテナンスとランニングコスト、サポート体制で比べます。</p>
 </div>
 </div>
 
