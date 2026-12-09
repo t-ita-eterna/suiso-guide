@@ -1,72 +1,182 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>水素吸入ガイド｜量の考え方とPEM式・他方式の比較（社内資料）</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水素吸入器ガイド｜量の考え方とPEM式・他方式の比較（社内資料）</title>
 <style>
-:root{--teal:#0e7c7b;--teal-dark:#095e5d;--blue:#1a6fb5;--bg:#f4f9f9;--card:#fff;--text:#22303a;--muted:#5a6b76;--line:#d7e6e6;--warn-bg:#fff1f1;--warn:#b3261e;--warn-line:#e8a09c;--ok-bg:#eef7f4;--amber-bg:#fff8e6;--amber:#8a6d00}
+:root{
+  --teal:#0e7c86; --teal-dark:#0a5a62; --teal-bg:#e6f4f5;
+  --ink:#1d2b2e; --muted:#5a6b6e; --line:#cfe0e1;
+  --warn-bg:#fff6e0; --warn-line:#e3b93c; --ng-bg:#fdeeee; --ng:#a12622;
+  --blue:#2b6cb0; --purple:#6b46c1; --orange:#c05621; --gray:#718096;
+  --band1:#ffffff; --band2:#f2f8f8; --band3:#fdf6ec;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16px}
-.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
-header.hero{background:linear-gradient(135deg,#0e7c7b,#1a6fb5);color:#fff;padding:36px 20px 28px;margin:0 -16px 20px}
-header.hero h1{font-size:1.65rem;line-height:1.4;margin:0 0 10px}
-header.hero p{margin:4px 0;opacity:.95}
-.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 12px;font-size:.82rem;margin:0 6px 8px 0}
-.conclusion{background:#fff;border-left:6px solid var(--teal);border-radius:8px;padding:16px 18px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.conclusion strong{color:var(--teal-dark)}
-.notice{background:var(--amber-bg);border:1px solid #e3cf8a;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.93rem}
-.notice b{color:var(--amber)}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;margin:20px 0}
-h2{font-size:1.35rem;color:var(--teal-dark);border-bottom:2px solid var(--line);padding-bottom:6px;margin:0 0 14px}
-h3{font-size:1.12rem;color:var(--teal-dark);margin:22px 0 8px}
-h4{font-size:1rem;margin:16px 0 6px}
-p{margin:8px 0}
-ul,ol{margin:8px 0 8px 0;padding-left:1.4em}
-li{margin:4px 0}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;min-width:90px}
-th{background:#eaf4f4;color:var(--teal-dark)}
-.src{font-size:.82rem;color:var(--muted);word-break:break-all}
-.src a{color:var(--blue)}
-a{color:var(--blue)}
-.tag{display:inline-block;font-size:.75rem;border-radius:4px;padding:0 7px;margin-right:5px;background:#eaf4f4;color:var(--teal-dark);border:1px solid var(--line);white-space:nowrap}
-.tag.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
-blockquote{background:var(--ok-bg);border-left:4px solid var(--teal);margin:12px 0;padding:10px 16px;border-radius:0 8px 8px 0;font-size:1.02rem}
-.calc{background:var(--ok-bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
-.calc label{display:block;font-weight:600;margin:10px 0 4px}
-.calc input{width:100%;max-width:320px;padding:9px 10px;font-size:1rem;border:1px solid #b9d2d2;border-radius:6px}
-.calc.result{font-size:1.5rem;font-weight:700;color:var(--teal-dark);margin-top:12px}
-.copybox{background:#f7fbfb;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
-.copybox pre{white-space:pre-wrap;font-family:inherit;margin:0 0 8px;font-size:.94rem}
-button.copy,button.tab{cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal-dark);border-radius:999px;padding:6px 16px;font-size:.9rem;font-family:inherit}
-button.copy:hover,button.tab:hover{background:#eaf4f4}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-button.tab[aria-selected="true"]{background:var(--teal);color:#fff}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:#eef4f4;line-height:1.65;font-size:15.5px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 14px 40px}
+a{color:var(--teal-dark);word-break:break-all}
+.small{font-size:.85rem;color:var(--muted)}
+.src{font-size:.78rem;color:var(--muted)}
+h2.sec{font-size:1.3rem;margin:0 0 4px;color:var(--teal-dark)}
+h3.sub{font-size:1.05rem;margin:18px 0 6px;color:var(--teal-dark)}
+p{margin:6px 0}
+ul.tight{margin:6px 0;padding-left:1.25em}
+ul.tight li{margin:3px 0}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0a5a62,#0e7c86 60%,#12919e);color:#fff;border-radius:0 0 18px 18px;padding:26px 22px 20px;margin:0 -14px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 10px;font-size:.75rem;margin:0 6px 8px 0}
+.hero h1{margin:2px 0 2px;font-size:1.9rem;line-height:1.3}
+.hero .subtitle{font-size:1rem;opacity:.92;margin:0 0 8px}
+.hero p.lead{margin:6px 0 0;font-size:.92rem;opacity:.95}
+.notice{background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:.9rem}
+.notice b{color:#8a6d1a}
+
+/* conclusion cards */
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
+.concl .card{background:#fff;border-radius:14px;padding:16px 16px 12px;border-top:6px solid var(--teal);box-shadow:0 2px 8px rgba(10,90,98,.08)}
+.concl .card.c2{border-top-color:#2b6cb0}
+.concl .card.c3{border-top-color:var(--orange)}
+.concl .num{display:inline-block;background:var(--teal-bg);color:var(--teal-dark);font-weight:700;border-radius:999px;padding:0 10px;font-size:.78rem;margin-bottom:6px}
+.concl .card h3{margin:2px 0 6px;font-size:1.02rem;line-height:1.45}
+.concl .card p{font-size:.88rem;color:#33474b;margin:0}
+
+/* big tabs */
+.bigtabs-wrap{position:sticky;top:0;z-index:50;background:#eef4f4;padding:10px 0 6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;border:1.5px solid var(--teal);background:#fff;color:var(--teal-dark);border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff}
+.tabs.small .tab{padding:5px 12px;font-size:.85rem;border-width:1px}
 .tabpanel{display:none}
 .tabpanel.active{display:block}
-.ng{background:var(--warn-bg);border:1px solid var(--warn-line)}
-.ng h2{color:var(--warn);border-bottom-color:var(--warn-line)}
-.ng th{background:#fde3e1;color:var(--warn)}
-.checklist li{list-style:none}
-.checklist{padding-left:.2em}
-details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
-summary{cursor:pointer;font-weight:600;color:var(--teal-dark)}
-footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
-.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
-.toc a{text-decoration:none}
-.small{font-size:.88rem;color:var(--muted)}
-@media (max-width:600px){body{font-size:15px}header.hero h1{font-size:1.35rem}section{padding:16px 14px}th,td{padding:6px 7px}}
-@media print{body{background:#fff;font-size:11pt}.wrap{max-width:none}header.hero{background:#fff;color:#000;border-bottom:2px solid #000;margin:0 0 12px;padding:0 0 10px}.badge{border-color:#000;color:#000}section,.toc,.conclusion{border:1px solid #999;box-shadow:none;break-inside:avoid-page}button,.tabs{display:none!important}.tabpanel{display:block!important;margin-bottom:16px}a{color:#000;text-decoration:none}}
+.bigpanel{background:transparent}
+.band{background:var(--band1);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 5px rgba(10,90,98,.06)}
+.band.alt{background:var(--band2)}
+.band.warm{background:var(--band3)}
 
-/* competitor comparison tables */
-.cmp{font-size:.85rem}
-.cmp th,.cmp td{min-width:105px}
-.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;min-width:150px;max-width:240px}
-.cmp th:first-child{background:#d9ecec;z-index:2}
-.cmp td:first-child{background:#f7fbfb;font-weight:600;z-index:1}
-@media print{.cmp{font-size:7.5pt}.cmp th:first-child,.cmp td:first-child{position:static}}
+/* generic cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:.98rem;color:var(--teal-dark)}
+.card p,.card li{font-size:.88rem}
+.card .big{font-size:1.35rem;font-weight:800;color:var(--teal-dark);line-height:1.3}
+.chip{display:inline-block;border-radius:6px;padding:0 8px;font-size:.75rem;font-weight:700;margin:2px 4px 2px 0;background:var(--teal-bg);color:var(--teal-dark)}
+.chip.gray{background:#edf2f2;color:#44585c}
+.chip.amber{background:#fdf0d5;color:#8a6d1a}
+.chip.red{background:#fbe3e3;color:var(--ng)}
+
+/* details */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--teal-dark);padding:4px 0}
+details[open ] summary{margin-bottom:6px}
+
+/* calc */
+.calc{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:16px;margin:12px 0}
+.calc label{display:block;font-weight:700;margin:10px 0 4px;font-size:.9rem}
+.calc input{width:100%;max-width:340px;padding:10px;font-size:1.05rem;border:1px solid #b9d2d2;border-radius:8px}
+.calc .result{font-size:1.45rem;font-weight:800;color:var(--teal-dark);margin-top:12px}
+.formula{background:var(--teal-bg);border-radius:10px;padding:10px 14px;font-weight:700;text-align:center;margin:10px 0}
+
+/* svg chart */
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.chart figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+figure{margin:0}
+
+/* safety scale */
+.scale{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.scale .seg{flex:1 1 150px;border-radius:10px;padding:10px;font-size:.82rem;border:1px solid var(--line);background:#fff}
+.scale .seg b{display:block;font-size:.95rem}
+.seg.ok{border-top:5px solid #2f9e6e}
+.seg.edge{border-top:5px solid var(--warn-line)}
+.seg.danger{border-top:5px solid #d64541}
+
+/* meter */
+.meter{display:flex;align-items:center;gap:10px;margin:8px 0}
+.meter .cells{display:flex;gap:3px}
+.meter .cell{width:30px;height:12px;border-radius:3px;background:#dde8e8}
+.meter .cell.on{background:var(--teal)}
+.meter .cell.on.mid{background:#d9a41b}
+.meter .cell.on.low{background:#d64541}
+.meter .mlabel{font-weight:800;color:var(--teal-dark)}
+
+/* badges & research cards */
+.badge2{display:inline-block;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:700;color:#fff;margin:1px 2px}
+.b-inh{background:var(--teal)} .b-water{background:var(--blue)} .b-bath{background:var(--purple)}
+.b-top{background:var(--orange)} .b-meta{background:#2d3748} .b-neg{background:#a12622} .b-anim{background:var(--gray)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.rcard h4{margin:0 0 4px;font-size:.95rem;line-height:1.45}
+.rcard .meta{margin:4px 0}
+.rcard p{font-size:.86rem;margin:5px 0}
+.rcard .lim{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:5px}
+.rcard .src a{font-size:.75rem}
+
+/* method cards */
+.mcard{border-radius:14px;padding:16px;color:#fff}
+.mcard h4{margin:0 0 8px;font-size:1.05rem}
+.mcard p,.mcard li{font-size:.87rem}
+.mcard ul{margin:6px 0;padding-left:1.2em}
+.m-pem{background:#0e7c86}.m-alk{background:#9c6b1e}.m-sei{background:#38618c}.m-single{background:#9c3d38}
+.mcard .chip{background:rgba(255,255,255,.2);color:#fff}
+
+/* bar chart */
+.barchart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.barrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:9px 0}
+.barrow .blabel{font-size:.83rem;font-weight:700;line-height:1.35}
+.barrow .blabel span{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.btrack{background:#eef3f3;border-radius:6px;height:24px;position:relative;overflow:hidden}
+.bfill{height:100%;border-radius:6px 0 0 6px;display:flex;align-items:center}
+.bfill.pure{background:var(--teal)}
+.bfill.h2{background:var(--teal)}
+.bfill.o2{background:#9fc6cc}
+.bfill.unk{background:#8aa5ab}
+.bfill.pulse{background:repeating-linear-gradient(45deg,#c9d6d8,#c9d6d8 6px,#dde7e8 6px,#dde7e8 12px)}
+.bval{font-size:.8rem;font-weight:700;padding-left:8px;white-space:nowrap}
+.barrow.nobar .btrack{background:transparent;border:1.5px dashed #b9caca;display:flex;align-items:center;padding-left:10px;font-size:.8rem;color:var(--muted);height:auto;min-height:24px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+
+/* tables */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:var(--teal-bg);color:var(--teal-dark)}
+table.cmp{min-width:1050px}
+table.cmp td:first-child,table.cmp th:first-child{position:sticky;left:0;background:#f4fafa;min-width:170px;max-width:240px}
+table.cmp th:first-child{background:var(--teal-bg)}
+
+/* kit */
+.copybox{background:#f7fbfb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.copybox pre{white-space:pre-wrap;font-family:inherit;font-size:.88rem;margin:0 0 8px}
+button.copy{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer}
+.checklist{list-style:none;padding:0;margin:8px 0}
+.checklist li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.88rem}
+.nggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0}
+.ngcard{background:var(--ng-bg);border:1px solid #efc5c5;border-radius:10px;padding:11px 13px;font-size:.85rem}
+.ngcard b{color:var(--ng);display:block;margin-bottom:3px}
+.talkcard{background:#fff;border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:.9rem}
+
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--teal);margin:0}
+
+@media (max-width:640px){
+  .concl{grid-template-columns:1fr}
+  .hero h1{font-size:1.55rem}
+  .barrow{grid-template-columns:104px 1fr}
+  body{font-size:15px}
+}
+@media print{
+  body{background:#fff}
+  .bigtabs-wrap,.tabs{display:none}
+  .tabpanel{display:block !important}
+  details{display:block}
+  .band,.hero{box-shadow:none}
+  .hero{color:#000;background:#fff;border:1px solid #999}
+  .hero .badge{border-color:#999}
+  button.copy{display:none}
+}
 </style>
 </head>
 <body>
@@ -74,118 +184,86 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 
 <header class="hero">
 <span class="badge">社内資料・商談前の確認用</span><span class="badge">調査日：2026年12月9日</span>
-<h1>水素吸入ガイド<br>「量が多ければ良い」のか／PEM式とその他の方式の比較</h1>
-<p>水素吸入（水素ガス吸入）について、用量の考え方・研究エビデンス・安全性・生成方式の違いを、査読論文・公的機関などの出典付きで整理した社内資料です。</p>
+<h1>水素吸入器ガイド</h1>
+<p class="subtitle">量の考え方とPEM式・他方式の比較（社内資料）</p>
+<p class="lead">水素吸入器について、用量の考え方・研究エビデンス・安全性・生成方式・他社製品を、査読論文や公式公表値などの出典付きで整理しました。まず下の「結論3カード」だけ読めば要点は終わります。</p>
 </header>
+
+<div class="concl">
+<div class="card">
+<span class="num">結論 1</span>
+<h3>量は「多ければ良い」と証明されていない</h3>
+<p>ヒトで用量反応曲線は未確立。用量同士を直接比べたヒト試験はほぼありません。用量は発生量ではなく <b>FiH₂（実際に吸う濃度）×時間</b> で決まります。</p>
+</div>
+<div class="card c2">
+<span class="num">結論 2</span>
+<h3>血中濃度は約20分で頭打ち</h3>
+<p>3〜4%吸入の実測では、血中水素は約20分でプラトーに達し、止めると数分〜十数分で下がります（Ono 2012）。長く吸っても「ピーク」は上がりません。</p>
+</div>
+<div class="card c3">
+<span class="num">結論 3</span>
+<h3>発生量の数字は各社で定義が違う</h3>
+<p>純水素量の表示と、水素＋酸素の混合ガス総量の表示が混在します。カタログの数字の大小だけでは比べられません。</p>
+</div>
+</div>
 
 <div class="notice"><b>⚠ ご注意（必ずお読みください）</b><br>
 ・本ページは<b>社内資料・商談前の確認用</b>です。<br>
 ・市販の水素吸入器のほとんどは薬機法上の医療機器として承認・認証された製品ではなく、<b>医療機器ではありません。疾病の治療・予防・改善等の効能効果を広告・営業で謳うことはできません</b>。<br>
+・他社製品の数値は<b>すべてメーカー公表値であり、第三者機関による実測値ではありません</b>。<br>
 ・凡例：［一次／査読］＝査読論文・公的機関・大学、［二次］＝レビュー・教科書、［業者・利害関係］＝メーカー／販売側資料（鵜呑みにしない）。</div>
 
-<div class="conclusion">
-<h2 style="border:none;margin:0 0 8px;padding:0">結論サマリー</h2>
-<p><strong>「発生量（mL/min）が多ければ多いほど効果が高い」は、現在のヒト研究では証明されていない。</strong>証明されているのは『吸入ガス中の水素分率（FiH₂）×時間』で血中濃度が決まり、一定分率では約20分で頭打ち（プラトー）になること、そして低濃度（1〜4%）と高濃度混合ガス（66%級）では研究の設計・安全性の前提がまったく違うことである。</p>
-<ol>
-<li><b>用量を決めるのは「mL/min」単独ではない。</b>実際に肺へ入る濃度 FiH₂（%）、流量、吸入時間、本人の分時換気量・呼吸パターン、鼻カニューレかマスクか人工呼吸器か、で決まる。同じ「1,000 mL/min」でも、希釈のされ方で FiH₂ は数倍変わる。</li>
-<li><b>用量反応曲線（dose-response）はヒトでは確立していない。</b>2025年までのレビューも「用量反応研究と標準化が今後の課題」と明記する。単一用量 vs プラセボ／対照の試験がほとんどで、用量同士を直接比べたヒト試験はほぼない。</li>
-<li><b>血中濃度は頭打ちする。</b>3〜4%吸入で血中水素は約20分でプラトーに達し、終了後は動脈血で約6分、静脈血で約18分でプラトーの10%まで落ちる（Ono 2012）。長く吸えば「ピーク」が上がるのではなく、プラトーにいる時間（曝露の面積＝AUC）が延びる、というのが正確な理解である。</li>
-<li><b>安全性の物差しは濃度である。</b>水素の空気中爆発（燃焼）範囲は4〜75 vol%。1〜3%はその下限未満に収まる設計、2.4%や2%はそのために選ばれている。逆に装置出口が66%や100%のガスは、空気と混ざる過程で必ず4〜75%の帯を通過する。純水素だから安全、66%は上限75%未満だから安全、という説明は成り立たない。査読論文で、市販高濃度吸入器の着火・爆発実験と消費者庁事故事例が報告されている。</li>
-<li><b>PEM/SPEは「電解液なし・純水・ガス分離」という点で、家庭／サロン用としては副生成物とメンテナンスの面で合理的だが、万能ではない。</b>膜と貴金属触媒が高コストで、純水要求・膜劣化・スケール（Ca/Mg汚染）が弱点である。アルカリ式は安く大規模・長時間運転に強いが、強アルカリ電解液の管理とミスト混入対策が前提になる。隔膜なし／中性塩電解の単室式は、塩素・オゾン等の副生成物リスクが最も設計依存になる。</li>
-</ol>
+<div class="tabwrap">
+<div class="bigtabs-wrap">
+<div class="tabs" role="tablist" aria-label="大分類">
+<button class="tab" role="tab" aria-selected="true" data-panel="bt-dose">量の真実（用量まとめ）</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="bt-ind">業界別エビデンス</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="bt-method">方式比較</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="bt-comp">他社製品比較</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="bt-kit">社内展開キット</button>
+</div>
 </div>
 
-<nav class="toc"><b>目次</b>
-<ul>
-<li><a href="#kit">★ 社内展開キット</a></li>
-<li><a href="#dose">1. 量の考え方（要素の分解／FiH₂計算）</a></li>
-<li><a href="#evidence">2. 研究エビデンス（用量反応）</a></li>
-<li><a href="#plateau">3. 飽和・頭打ち（プラトー）</a></li>
-<li><a href="#safety">4. 安全性</a></li>
-<li><a href="#gap">5. スペックと実吸入量のズレ</a></li>
-<li><a href="#industries">6. 業界別エビデンスマップ</a></li>
-<li><a href="#methods">7. 方式比較（PEM／アルカリ／整水器型／単室式）</a></li>
-<li><a href="#competitors">8. 他社製品比較（メーカー公表値）</a></li>
-<li><a href="#talk">9. 営業で使える正確な表現</a></li>
-<li><a href="#ng">10. 言ってはいけない表現リスト</a></li>
-<li><a href="#sources">出典一覧</a></li>
-</ul></nav>
+<!-- ================= 量の真実 ================= -->
+<section class="tabpanel bigpanel active" id="bt-dose" role="tabpanel">
 
-<section id="kit">
-<h2>★ 社内展開キット</h2>
-<h3>30秒要約</h3>
-<p>水素吸入の「量」は、装置の発生量（mL/min）ではなく、実際に吸う濃度 FiH₂（%）と時間で考えます。血中濃度は約20分で一定水準に達して頭打ちになり、ヒトで「濃度を上げれば効果が上がる」という用量反応はまだ確立していません。水素は空気中で4%以上になると燃焼範囲に入るため、量の話は安全性の話とセットです。生成方式では、PEM（固体高分子膜）式は電解液を使わず純水だけで水素と酸素を膜で分けて発生させるため、電解液の交換や漏れの心配がないのが特長です。本機は医療機器ではなく、病気の治療や予防を目的とした製品ではありません。</p>
-
-<h3>コピーして使える文案</h3>
-<h4>文案1：社内共有メモ</h4>
-<div class="copybox"><pre id="copy1">水素吸入の「量」と方式について
-・「発生量（mL/min）が多ければ多いほど効果が高い」は、現在のヒト研究では証明されていません。ヒトの用量反応曲線は未確立です。
-・用量は FiH₂（実際に吸う濃度%）×時間で決まります。鼻カニューレでは発生量÷分時換気量（安静時 約6,000〜8,000 mL/min）が上限の目安で、実際はさらに下がります。
-・血中濃度は約20分でプラトーに達し（Ono 2012）、止めると数分〜十数分で下がります。
-・水素の爆発範囲は空気中4〜75 vol%。「100%だから安全」「酸素が混ざっているから安全」は誤りです。
-・PEM式は電解液不要・純水のみ・ガス分離が特長ですが、膜劣化や純水管理が前提です。
-・本機は医療機器ではありません。効能効果を謳う表現は使用しないでください。</pre><button class="copy" data-target="copy1">コピーする</button></div>
-
-<h4>文案2：お客様向け60秒トーク</h4>
-<div class="copybox"><pre id="copy2">水素吸入の研究は2007年の動物研究から始まり、ヒトでは1〜4%程度の低濃度で、心停止後の患者さんなどを対象に病院で研究が進められてきました。
-血中の水素濃度は、吸入を始めて約20分で一定の水準に達し、止めると数分〜十数分で下がることが実測されています。だから研究では「濃度と時間」をセットで設計します。
-発生量は装置出口での発生量で、鼻カニューレでは呼吸に合わせて空気と混ざるため、実際に吸う濃度は呼吸の仕方で変わります。数字の定義は正直にお伝えします。
-高濃度の水素と酸素の混合ガスを使った研究も海外にはありますが、病院の管理下の研究であり、濃度が高いほど良いと証明されたわけではありません。
-効果の感じ方には個人差があり、最適な濃度や時間は研究でもまだ確立していません。まずは研究で使われてきた範囲の、無理のない使い方をご提案します。
-本機は医療機器ではありません。病気の治療や予防を目的とした製品ではありませんが、毎日のリフレッシュや休息時間のお供としてご提案しています。</pre><button class="copy" data-target="copy2">コピーする</button></div>
-
-<h4>文案3：ヒアリング質問</h4>
-<div class="copybox"><pre id="copy3">
-1. ご利用はご家庭／サロン・ジム等の業務用、どちらをお考えですか？
-2. 1回あたり、どれくらいの時間・頻度でお使いになる想定ですか？（研究では「濃度と時間」をセットで設計します）
-3. 設置場所の換気や、火気のない環境は確保できますか？（水素は空気中で4%以上になると燃焼範囲に入るガスのため、換気と火気厳禁をお願いしています）
-4. 安全設計（濃度管理／逆火防止／自動停止など）について、ご希望はありますか？
-5. PEM方式の場合、純水・精製水のご用意と定期メンテナンスが必要になりますが、運用は可能ですか？
-6. 他方式と比較される場合、出口ガスの組成（純水素か水素／酸素混合か）、想定FiH₂の実測の有無、第三者測定の有無もあわせてご確認ください。</pre><button class="copy" data-target="copy3">コピーする</button></div>
-
-<h3>展開前チェックリスト</h3>
-<ul class="checklist">
-<li>☐ 「量が多ければ効く」など、ヒト用量反応が未確立な内容を断定していないか</li>
-<li>☐ 発生量（mL/min）を「そのまま吸える量・濃度」と表現していないか</li>
-<li>☐ 「100%／75%以上だから爆発しない」「酸素が混ざっているから安全」と書いていないか</li>
-<li>☐ 疾病の治療・予防・改善などの効能効果を謳っていないか（医療機器ではない）</li>
-<li>☐ 「厚労省が認めた治療法」「先進医療で認められている（現在形）」と書いていないか（先進医療Bは2022年に取り下げ済み）</li>
-<li>☐ PEMについて「副生成物は一切出ない」と断定していないか（膜劣化時は前提が崩れる）</li>
-<li>☐ 他方式を根拠なく「危険」と断定していないか</li>
-<li>☐ 数値・研究名に出典が付いているか／出典一覧と照合したか</li>
-<li>☐ 換気・火気厳禁などの安全上の注意を併記したか</li>
+<div class="band">
+<p class="kicker">用量テーマのまとめ</p>
+<h2 class="sec">「水素は多ければ多いほど良いのか」への答え</h2>
+<p><b>言い切れません。</b> 理由は3つです。</p>
+<div class="cards">
+<div class="card"><h4>科学的な理由</h4><p>ヒトの用量反応は未確立。血中濃度はFiH₂でプラトーに達し、発生量を上げても比例して効く保証はありません。</p></div>
+<div class="card"><h4>安全上の理由</h4><p>発生量・濃度を上げるほど、流路内や局所の燃焼リスク管理が重くなります。「多い＝良い」には「多い＝要管理」が付随します。</p></div>
+<div class="card"><h4>法律上の理由</h4><p>市販の吸入器のほとんどは医療機器ではなく、効能効果を謳えません。根拠のない健康効果表示は景品表示法（優良誤認）にも触れます。</p></div>
+</div>
+<details>
+<summary>詳しく読む：薬機法・景品表示法の根拠</summary>
+<ul class="tight">
+<li>消費者庁は2021年3月、水素水生成器の販売・レンタル4社に対し、「活性酸素除去・老化防止・疾病予防」等の表示を合理的な根拠がない優良誤認として景品表示法の措置命令を出しました［一次／公的］。吸入器でも同じ論法が適用されうる。出典：<a href="https://www.caa.go.jp/notice/assets/representation_cms215_210330_1.pdf">消費者庁 措置命令（2021年3月30日）</a></li>
+<li>「心停止後症候群への水素ガス吸入療法」は2016年に先進医療Bとして実施されましたが、HYBRID IIが73例で終了したことに伴い<b>2022年に先進医療Bの届出は取り下げられました</b>。「厚労省が認めた治療法」と現在の承認医療のように言うのは不正確です（取り下げは効果否定ではなく登録困難による、という点も同時に正確に言うべき）。出典：<a href="https://www.ismz.co.jp/suiso-kihon/index.html">先進医療B取り下げ経緯（厚労省資料リンク付きメーカー解説）</a></li>
 </ul>
-<p class="small">印刷／PDF保存：ブラウザの印刷機能でそのまま印刷できます（印刷時は読みやすいレイアウトに自動で切り替わります）。</p>
-</section>
+</details>
+</div>
 
-<section id="dose">
-<h2>1. 量の考え方 ― 吸入量を決める要素の分解</h2>
-<p>水素の「量」を語るとき、少なくとも次の4つを分けないと議論が混線します。</p>
-<table>
-<tr><th>要素</th><th>単位・意味</th><th>注意点</th></tr>
-<tr><td><b>装置の発生量</b></td><td>mL/min、cc/min（1 cc＝1 mL）。装置出口で1分間に何mLのH₂を作るか</td><td>カタログスペック。ユーザーが吸う量ではない</td></tr>
-<tr><td><b>装置出口濃度</b></td><td>%（vol%）。純H₂なら100%、水電解の混合ガスならH₂約66%＋O₂約33%（体積比2:1）</td><td>「濃度100%」は「純度が高い」ことと「吸入濃度が高い」ことは別</td></tr>
-<tr><td><b>吸入ガス濃度 FiH₂</b></td><td>実際に鼻・口から吸い込むガスに占めるH₂の割合（%）</td><td><b>生理学的に効くのは主にこれと時間</b>。酸素のFiO₂と同じ考え方</td></tr>
-<tr><td><b>吸入時間×頻度</b></td><td>分／回、回／日、日数</td><td>血中濃度はプラトー後は時間でピークが上がらない（3章参照）</td></tr>
-</table>
-
-<h3>換算の基本式（鼻カニューレ、低流量の場合の近似）</h3>
-<blockquote>FiH₂（理想的な上限の目安）≒ 装置のH₂発生量（mL/min）÷ 本人の分時換気量（mL/min）</blockquote>
-<ul>
-<li>安静時の分時換気量は、一回換気量約500 mL × 呼吸数12〜16回/分 ≒ <b>約6,000〜8,000 mL/min</b> が目安である。低流量デバイスでは「患者の分時換気量が流量を超えると室内空気を巻き込み、FiO₂は近似値でしかない」と呼吸生理の教科書が明記する。これは酸素でも水素でも同じ物理である［二次］。<br><span class="src">出典：<a href="https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998">https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998</a></span></li>
-<li>具体例（あくまで<b>全量が吸気に取り込まれた場合の上限</b>。実際は呼気相に流れた分が捨てられ、さらに下がる）：
-<ul>
-<li>純H₂ 300 mL/min ÷ 6,000 mL/min ≒ <b>FiH₂ 約5%が上限目安</b>（実際はこれ未満）</li>
-<li>純H₂ 1,000 mL/min ÷ 6,000 mL/min ≒ <b>約17%が上限目安</b>（実際はこれ未満）</li>
-<li>H₂/O₂混合ガス3 L/min（H₂ 2 L/min）÷ 6,000 mL/min ≒ <b>約33%が上限目安</b></li>
-</ul></li>
-<li>つまり「1,000 mL/min級」は、鼻カニューレで安静呼吸する限り、<b>吸入濃度がそのまま100%や66%になるわけではない</b>。逆に、人工呼吸器や高流量鼻カニューレ（15 L/min等）で換気量を上回る流量を送れば、設定濃度（例：2.4%）がそのままFiH₂になる。Cole 2021の安全性試験が「2.4%、15 L/min、高流量鼻カニューレ」という条件なのはそのためである［一次／査読］。<br><span class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/">https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/</a></span></li>
-</ul>
-<p><b>流量と濃度はトレードオフにもなる。</b>予混合ガス（ボンベ）では濃度が固定され、流量は「換気量を満たせるか」の問題になる。一方、発生器＋鼻カニューレでは発生量がFiH₂を決める変数になる。両者を「mL/min」だけで横並び比較はできない。</p>
+<div class="band alt">
+<h2 class="sec">量の考え方 ― 「量」を決める4要素</h2>
+<div class="cards">
+<div class="card"><h4>装置の発生量</h4><p class="big">mL/min</p><p>装置出口で1分間に作るH₂の量。カタログスペックであり、<b>ユーザーが吸う量ではありません</b>。</p></div>
+<div class="card"><h4>装置出口濃度</h4><p class="big">vol%</p><p>純H₂なら100%、水電解の混合ガスならH₂約66%＋O₂約33%。「純度が高い」ことと「吸入濃度が高い」ことは別です。</p></div>
+<div class="card"><h4>吸入ガス濃度 FiH₂</h4><p class="big">実際に吸う%</p><p>鼻・口から吸い込むガスに占めるH₂の割合。<b>生理学的に効くのは主にこれと時間</b>です。</p></div>
+<div class="card"><h4>吸入時間 × 頻度</h4><p class="big">分／回・回／日</p><p>プラトー後は時間を延ばしてもピークは上がりません（プラトー図参照）。</p></div>
+</div>
+<div class="formula">FiH₂（上限の目安）≒ 装置のH₂発生量（mL/min）÷ 本人の分時換気量（mL/min）</div>
+<p class="small">安静時の分時換気量は、一回換気量約500 mL × 呼吸数12〜16回/分 ≒ 約6,000〜8,000 mL/min が目安。分時換気量が流量を超えると室内空気を巻き込み、FiO₂（FiH₂）は近似値でしかないと呼吸生理の教科書が明記します［二次］。出典：<a href="https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998">McGraw Hill, Oxygen Supply Systems</a></p>
+<div class="cards">
+<div class="card"><h4>純水素 300 mL/min</h4><p class="big">FiH₂ 約5%</p><p>6,000 mL/minで割った<b>上限目安</b>。実際はこれ未満。</p></div>
+<div class="card"><h4>純水素 1,000 mL/min</h4><p class="big">FiH₂ 約17%</p><p>同じく上限目安。「濃度100%を吸う」わけではありません。</p></div>
+<div class="card"><h4>混合ガス 3 L/min</h4><p class="big">FiH₂ 約33%</p><p>H₂ 2 L/min を含む場合の上限目安。</p></div>
+</div>
 
 <div class="calc">
-<h3 style="margin-top:0">FiH₂簡易計算ツール</h3>
-<p>上記の近似式（FiH₂ ≒ 発生量 ÷ 分時換気量）に基づく<b>上限目安</b>の計算です。</p>
+<h3 class="sub" style="margin-top:0">FiH₂簡易計算ツール</h3>
+<p style="font-size:.9rem">近似式（FiH₂ ≒ 発生量 ÷ 分時換気量）に基づく<b>上限目安</b>の計算です。</p>
 <label for="gen">装置のH₂発生量（mL/min）</label>
 <input type="number" id="gen" value="1000" min="0" step="any">
 <label for="vent">本人の分時換気量（mL/min）</label>
@@ -193,290 +271,475 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 <div class="result">FiH₂ 上限目安：<span id="fih2">約16.7%</span></div>
 <p class="small">⚠ これは全量が吸気に取り込まれた場合の<b>上限</b>です。実際は呼気相に流れた分が捨てられ、室内空気の巻き込みや呼吸パターンの個人差で、<b>実際はさらに下がります</b>。カタログの発生量や出口濃度（100%・66%など）がそのまま吸入濃度になるわけではありません。</p>
 </div>
-</section>
-
-<section id="evidence">
-<h2>2. 研究エビデンス ― 用量反応関係：分かっていること／分かっていないこと</h2>
-<div class="tabs" role="tablist" aria-label="研究エビデンス">
-<button class="tab" role="tab" aria-selected="true" data-panel="ev-low">①低濃度研究</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="ev-high">②高濃度混合ガスの研究</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="ev-unknown">③分かっていないこと</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="ev-why">④低濃度研究が多い理由</button>
+<details>
+<summary>詳しく読む：流量と濃度の関係</summary>
+<ul class="tight">
+<li>予混合ガス（ボンベ）では濃度が固定され、流量は「換気量を満たせるか」の問題になります。発生器＋鼻カニューレでは発生量がFiH₂を決める変数になります。両者を「mL/min」だけで横並び比較はできません。</li>
+<li>人工呼吸器や高流量鼻カニューレ（15 L/min等）で換気量を上回る流量を送れば、設定濃度がそのままFiH₂になります。Cole 2021の安全性試験が「2.4%、15 L/min、高流量鼻カニューレ」という条件なのはそのためです［一次／査読］。出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/">Cole et al. 2021</a></li>
+</ul>
+</details>
 </div>
 
+<div class="band">
+<h2 class="sec">血中濃度は頭打ちする ― プラトー図</h2>
+<figure class="chart">
+<svg viewBox="0 0 560 250" width="100%" role="img" aria-label="血中水素濃度の模式図：約20分でプラトーに達し、吸入終了後は低下する">
+<line x1="55" y1="205" x2="540" y2="205" stroke="#9db8ba" stroke-width="1.5"/>
+<line x1="55" y1="205" x2="55" y2="25" stroke="#9db8ba" stroke-width="1.5"/>
+<line x1="55" y1="55" x2="540" y2="55" stroke="#d7e5e6" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M55,205 C110,120 150,62 215,56 L347,56" fill="none" stroke="#0e7c86" stroke-width="3"/>
+<path d="M347,56 C365,110 380,168 398,196 L415,202" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+<path d="M347,56 C390,90 440,150 492,196 L515,202" fill="none" stroke="#c05621" stroke-width="2.5" stroke-dasharray="7 4"/>
+<line x1="347" y1="35" x2="347" y2="205" stroke="#a12622" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="60" y="45" font-size="12" fill="#5a6b6e">プラトー（上限）</text>
+<text x="180" y="42" font-size="13" font-weight="bold" fill="#0a5a62">約20分でプラトー</text>
+<text x="352" y="30" font-size="12" font-weight="bold" fill="#a12622">吸入終了</text>
+<text x="330" y="150" font-size="12" fill="#2b6cb0">動脈血：約6分で10%へ</text>
+<text x="395" y="105" font-size="12" fill="#c05621">静脈血：約18分で10%へ</text>
+<text x="250" y="228" font-size="12" fill="#5a6b6e">時間（分）→</text>
+<text x="8" y="120" font-size="12" fill="#5a6b6e" transform="rotate(-90 14 120)">血中H₂濃度（相対値）</text>
+</svg>
+<figcaption>模式図：Ono 2012（3〜4%吸入、急性期脳虚血患者）の実測傾向に基づく概念図で、実測データそのものではありません。血中濃度は約20分でプラトーに達し、終了後は動脈血で約6分、静脈血で約18分でプラトーの10%まで低下しました。出典：<a href="https://link.springer.com/article/10.1186/2045-9912-2-21">Ono et al., Medical Gas Research 2012</a></figcaption>
+</figure>
+<div class="cards">
+<div class="card"><h4>天井は分圧で決まる</h4><p>ヘンリーの法則により、血中濃度の上限はFiH₂（分圧）で決まり、装置の総発生量ではありません。純H₂ 1気圧と平衡した水でも飽和は約1.6 mg/L（0.8 mM）。出典：<a href="https://molecularhydrogeninstitute.org/concentration-and-solubility-of-h2/">Molecular Hydrogen Institute</a></p></div>
+<div class="card"><h4>余剰分は呼気へ</h4><p>プラトー後は取り込みと呼気排出が釣り合います。「吸ったH₂の大部分は反応せず呼気に出ていく」は薬物動態の記述として正しい説明です。</p></div>
+<div class="card"><h4>長時間の意味</h4><p>長く吸う意味は「濃度が上がり続ける」ではなく「プラトー濃度 × 時間（AUC）が延びる」ことです。HYBRID IIの18時間やColeの72時間はこの発想です。</p></div>
+</div>
+<details>
+<summary>詳しく読む：プラトーの解釈と注意点</summary>
+<ul class="tight">
+<li>「だからいくら吸っても安全／無駄がない」にはなりません。プラトーの<b>高さ</b>はFiH₂で上がりうるが、その臨床的意味（効果が上がるか）は未証明であり、FiH₂を上げるほど燃焼リスク側に近づきます。</li>
+<li>Ono 2012では、30分時点の血中濃度に個人間のばらつきが大きく、マスクの密着や声かけで改善したと報告されています。<b>投与デバイスの使い方で実効用量が変わる</b>実証例でもあります。</li>
+<li>生理学的パラメータに有意な変化はなかったと報告されています（Ono 2012）。</li>
+</ul>
+</details>
+</div>
+
+<div class="band alt">
+<h2 class="sec">研究エビデンス ― 用量反応はどこまで分かっているか</h2>
+<div class="tabs small" role="tablist" aria-label="研究エビデンス">
+<button class="tab" role="tab" aria-selected="true" data-panel="ev-low">低濃度研究</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="ev-high">高濃度混合ガス</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="ev-unknown">分かっていないこと</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="ev-why">低濃度が多い理由</button>
+</div>
+<div class="subwrap">
 <div class="tabpanel active" id="ev-low" role="tabpanel">
-<h3>低濃度研究（1〜4%）― 分かっていること</h3>
-<ul>
-<li><b>出発点は低濃度だった。</b>Ohsawaら（日本医科大学ほか）2007年、<i>Nature Medicine</i>：ラット脳虚血再灌流モデルでH₂ <b>1%、2%、4%</b>（O₂ 30%と混合）を120分吸入し、脳障害抑制を報告。H₂がヒドロキシルラジカルを選択的に消去するという仮説を提示した古典的論文である。ただし同論文の用量比較で明確な用量依存性が示されたわけではなく、データベース要約でも「dose-dependent effect: No」と整理されている。<b>動物でさえ「4%＞2%＞1%と単調に効く」はこの原典からは言えない</b>［一次／査読］。<br><span class="src">出典：<a href="https://h2research.org/ArticleDetails/MHID-7700658">https://h2research.org/ArticleDetails/MHID-7700658</a> ／原典DOI 10.1038/nm1577</span></li>
-<li><b>ヒトの代表的試験はほぼ単一用量である。</b>
-<ul>
-<li><b>HYBRID II（日本、15施設、二重盲検RCT、n=73）</b>：心停止後昏睡患者に <b>2% H₂＋酸素を18時間</b>、人工呼吸器経由。主要評価項目（90日後の良好な神経学的転帰 CPC1-2）は56% vs 39%、<b>p=0.15で有意でなかった</b>。副次項目の90日生存85% vs 61%（p=0.02）等は良好だったが、予定360例に対し73例でCOVID-19により早期終了し、検出力不足。<b>「2%で効く／効かない」すら確定しておらず、それ以上の濃度との比較は存在しない</b>［一次／査読］。<br><span class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/</a></span></li>
-<li><b>Cole 2021（米国、Phase 1、n=8、健常成人）</b>：<b>2.4%を24〜72時間</b>吸入し、臨床的に有意な有害事象なし。これは<b>安全性試験であり、有効性や用量反応の試験ではない</b>［一次／査読］。<br><span class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/">https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/</a></span></li>
-<li><b>Ono 2017ほか脳梗塞研究</b>：<b>3%を1日2回・1時間</b>というプロトコルが使われた（レビュー群で繰り返し引用）。これも用量比較ではない。</li>
-</ul></li>
-</ul>
+<div class="rcards">
+<article class="rcard"><h4>Ohsawaら 2007 ― 研究の出発点（ラット）</h4>
+<div class="meta"><span class="badge2 b-inh">吸入</span><span class="badge2 b-anim">動物実験</span><span class="chip">Nature Medicine</span></div>
+<p>ラット脳虚血再灌流モデルでH₂ 1%・2%・4%を120分吸入し、脳障害抑制を報告。ただし<b>明確な用量依存性は示されておらず</b>、要約DBでも「dose-dependent effect: No」と整理されています。</p>
+<p class="lim">限界：動物実験。原典からも「4%＞2%＞1%と単調に効く」は言えません。</p>
+<p class="src">出典：<a href="https://h2research.org/ArticleDetails/MHID-7700658">h2research.org 要約</a>／DOI 10.1038/nm1577</p></article>
+<article class="rcard"><h4>HYBRID II ― 心停止後の二重盲検RCT</h4>
+<div class="meta"><span class="badge2 b-inh">吸入 2%</span><span class="badge2 b-meta">二重盲検RCT</span><span class="chip">n=73</span></div>
+<p>心停止後昏睡患者に2% H₂＋酸素を18時間（人工呼吸器）。主要評価項目（90日後の良好な神経学的転帰）は56% vs 39%、<b>p=0.15で有意差なし</b>。90日生存は85% vs 61%（p=0.02）。</p>
+<p class="lim">限界：予定360例に対し73例で早期終了し検出力不足。「2%で効く／効かない」すら未確定です。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/">Tamura et al., eClinicalMedicine 2023</a></p></article>
+<article class="rcard"><h4>Cole 2021 ― 健常者での安全性試験</h4>
+<div class="meta"><span class="badge2 b-inh">吸入 2.4%</span><span class="badge2 b-meta">Phase 1</span><span class="chip">n=8</span></div>
+<p>健常成人8名が2.4%を24〜72時間吸入し、臨床的に有意な有害事象なし。</p>
+<p class="lim">位置づけ：<b>安全性試験であり、有効性や用量反応の試験ではありません</b>。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/">Cole et al., Critical Care Explorations 2021</a></p></article>
+<article class="rcard"><h4>Ono 2017ほか ― 脳梗塞研究</h4>
+<div class="meta"><span class="badge2 b-inh">吸入 3%</span><span class="chip">1日2回・1時間</span></div>
+<p>3%を1日2回・1時間というプロトコルが使われ、レビュー群で繰り返し引用されています。</p>
+<p class="lim">位置づけ：用量比較の試験ではありません。</p>
+<p class="src">出典：レビュー群経由（本レポート1-2参照）</p></article>
 </div>
-
+</div>
 <div class="tabpanel" id="ev-high" role="tabpanel">
-<h3>高濃度混合ガスの研究 ― 分かっていること</h3>
-<ul>
-<li><b>高濃度混合ガス側の代表研究は、病態も目的も違う。</b>
-<ul>
-<li><b>Guanら 2020、COVID-19（中国、7施設、n=90）</b>：<b>66% H₂／33% O₂を鼻カニューレで</b>（論文本文では6 L/min、登録情報では3 L/minと記載に揺れがある点に注意）、呼吸困難の改善を報告。しかし<b>非ランダム化・オープンラベル</b>で、著者自身が限界と明記。効果機序として著者らが挙げたのは抗酸化作用だけでなく「ガス密度が低く気道抵抗が下がる」という物理的説明であり、低濃度研究と単純に「量が多いから効いた」とは比較できない［一次／査読、ただしデザインは弱い］。<br><span class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/</a></span></li>
-<li><b>Zhengら 2021、COPD急性増悪（中国、10施設、二重盲検RCT、n=108）</b>：H₂/O₂混合ガス <b>3 L/min（H₂ 2 L/min＋O₂ 1 L/min）を1日6〜8時間×7日</b> vs 同量の酸素。自覚症状スコア（BCSS）は −5.3 vs −2.4と有意に改善したが、<b>肺機能・血液ガス・SpO₂に有意差はなかった</b>。酸素単独と対照化した設計は評価できるが、用量を振った試験ではない［一次／査読］。<br><span class="src">出典（論文要旨の転載）：<a href="https://docslib.org/download/9595494/hydrogen-oxygen-therapy-for-the-treatment-of-an-acute-exacerbation">https://docslib.org/download/9595494/hydrogen-oxygen-therapy-for-the-treatment-of-an-acute-exacerbation</a></span></li>
-</ul></li>
-</ul>
+<div class="rcards">
+<article class="rcard"><h4>Guanら 2020 ― COVID-19への66%混合ガス</h4>
+<div class="meta"><span class="badge2 b-inh">吸入 66%H₂/33%O₂</span><span class="chip">n=90・7施設</span><span class="badge2 b-neg">非ランダム化</span></div>
+<p>鼻カニューレで66% H₂／33% O₂を投与し、呼吸困難の改善を報告。機序として抗酸化作用だけでなく「ガス密度が低く気道抵抗が下がる」という物理的説明が挙げられています。</p>
+<p class="lim">限界：非ランダム化・オープンラベル（著者自身が明記）。流量の記載に論文本文（6 L/min）と登録情報（3 L/min）の揺れあり。低濃度研究と「量が多いから効いた」とは比較できません。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/">Guan et al., J Thorac Dis 2020</a></p></article>
+<article class="rcard"><h4>Zhengら 2021 ― COPD急性増悪の二重盲検RCT</h4>
+<div class="meta"><span class="badge2 b-inh">吸入 H₂2L+O₂1L/分</span><span class="badge2 b-meta">二重盲検RCT</span><span class="chip">n=108・10施設</span></div>
+<p>混合ガス3 L/minを1日6〜8時間×7日 vs 同量の酸素。自覚症状スコア（BCSS）は −5.3 vs −2.4 と有意に改善。</p>
+<p class="lim">限界：<b>肺機能・血液ガス・SpO₂に有意差なし</b>。用量を振った試験ではありません（流量の細部は二次要約経由）。</p>
+<p class="src">出典：<a href="https://docslib.org/download/9595494/hydrogen-oxygen-therapy-for-the-treatment-of-an-acute-exacerbation">Zheng et al., Respiratory Research 2021（要旨転載）</a></p></article>
 </div>
-
+<p class="small">高濃度側（66%級）は、水電解発生器の出力組成（H₂:O₂＝2:1）がそのまま使われた技術的経緯が大きく、「高濃度が優れていると証明されたから」ではありません。この出自の違いを説明せずに数字だけ比べる営業トークはミスリーディングです。</p>
+</div>
 <div class="tabpanel" id="ev-unknown" role="tabpanel">
-<h3>分かっていないこと（ここが営業上の急所）</h3>
-<ul>
-<li><b>ヒトで「FiH₂を上げれば効果が上がる」という用量反応曲線は確立していない。</b>呼吸器領域の2025-26年レビューも、今後の課題として「多施設RCT、<b>用量反応研究（dose–response studies）</b>、デバイス統合」を挙げる。裏返せば、現時点では未確立ということである［二次／査読レビュー］。<br><span class="src">出典：<a href="https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533">https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533</a></span></li>
-<li>研究間の条件がバラバラ（濃度1.3〜66%、流量、時間30分〜72時間、対象疾患、投与経路）で、メタ解析的に「最適濃度」を出す土台がない。2023年オスロ大学グループの総説は登録臨床試験81件・論文64件を数えつつも、用量の不均一性・規制ギャップ・爆発リスクを課題に挙げている（二次情報源経由の要約として扱う）。<br><span class="src">出典：<a href="https://unovita.com/ja/blogs/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/%E9%85%B8%E7%B4%A0%E3%81%A8%E6%B0%B4%E7%B4%A0%E3%81%AE%E5%90%B8%E5%85%A5-h2-o2-%E3%81%AE%E5%B7%AE">https://unovita.com/ja/blogs/ニュース/酸素と水素の吸入-h2-o2-の差</a></span></li>
-<li><b>健常者・家庭用／サロン用の用量反応データは特にない。</b>上記試験はほぼすべて病院内・患者対象・医療管理下である。家庭用セッション（例：30〜60分）への外挿は研究の範囲外である。</li>
+<ul class="tight">
+<li><b>ヒトで「FiH₂を上げれば効果が上がる」という用量反応曲線は確立していません。</b>呼吸器領域の2025-26年レビューも、今後の課題として「多施設RCT、用量反応研究、デバイス統合」を挙げています。出典：<a href="https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533">Taylor &amp; Francis レビュー</a></li>
+<li>研究間の条件がバラバラ（濃度1.3〜66%、時間30分〜72時間、対象疾患、投与経路）で、「最適濃度」を出す土台がありません（2023年オスロ大学グループ総説の要約経由）。出典：<a href="https://unovita.com/ja/blogs/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/%E9%85%B8%E7%B4%A0%E3%81%A8%E6%B0%B4%E7%B4%A0%E3%81%AE%E5%90%B8%E5%85%A5-h2-o2-%E3%81%AE%E5%B7%AE">unovita 総説要約</a></li>
+<li><b>健常者・家庭用／サロン用の用量反応データは特になく</b>、試験はほぼすべて病院内・患者対象・医療管理下です。家庭用セッション（30〜60分）への外挿は研究の範囲外です。</li>
 </ul>
-<blockquote><b>判定：</b>「量が多ければ多いほど良い」は<b>業者の宣伝文句レベル</b>であり、査読研究で裏付けられた主張ではない。正確には「研究で使われた濃度・時間の範囲内では安全性が確認されつつあるものがあるが、最適用量は未確立」である。</blockquote>
+<p><b>判定：</b>「量が多ければ多いほど良い」は業者の宣伝文句レベルであり、査読研究で裏付けられた主張ではありません。正確には「研究で使われた濃度・時間の範囲内では安全性が確認されつつあるものがあるが、最適用量は未確立」です。</p>
 </div>
-
 <div class="tabpanel" id="ev-why" role="tabpanel">
-<h3>低濃度（1〜4%）研究が多い理由</h3>
-<ol>
-<li><b>爆発下限（4%）の内側に収めるため。</b>空気中で4%未満なら、通常の混合条件では燃焼範囲に入らない（4章）。研究者も規制当局も通しやすい。</li>
-<li><b>原典（Ohsawa 2007）が1〜4%で効果を示したため</b>、後続研究がその範囲を踏襲した（パスの依存性）。</li>
-<li><b>ボンベ予混合ガスで濃度を正確に管理できる。</b>人工呼吸器回路に2%を添加するHYBRID II型の設計は、濃度・酸素濃度を同時に管理でき、二重盲検（盲検ボンベ）も可能だった。</li>
-<li><b>酸素濃度を下げないため。</b>高分率のH₂で空気を置換するとFiO₂が下がる。低濃度なら酸素療法と両立する。</li>
-</ol>
-<p>高濃度側（66%級）は、中国で水電解発生器（水を電気分解すると体積比2:1でH₂:O₂が出る）をそのまま鼻カニューレにつなぐ装置文化から発展したもので、<b>「高濃度が優れていると証明されたから」ではなく「発生器の出力組成がそうなるから」</b>という技術的経緯が大きい。この出自の違いを説明せずに数字だけ比べる営業トークはミスリーディングである。</p>
+<div class="cards">
+<div class="card"><h4>爆発下限の内側</h4><p>空気中で4%未満なら通常の混合条件では燃焼範囲に入りません。研究者も規制当局も通しやすい設計です。</p></div>
+<div class="card"><h4>原典の踏襲</h4><p>Ohsawa 2007が1〜4%で効果を示したため、後続研究がその範囲を踏襲しました（パスの依存性）。</p></div>
+<div class="card"><h4>濃度管理のしやすさ</h4><p>ボンベ予混合ガスなら濃度を正確に管理でき、二重盲検（盲検ボンベ）も可能です。</p></div>
+<div class="card"><h4>酸素濃度を下げない</h4><p>高分率のH₂で空気を置換するとFiO₂が下がります。低濃度なら酸素療法と両立します。</p></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="band warm">
+<h2 class="sec">安全性 ― 物差しは「濃度」</h2>
+<p>水素の爆発（燃焼）範囲は<b>空気中 4〜75 vol%</b>（ICSC 0001［一次／公的］、自動発火温度560℃）。純酸素中では範囲はさらに広がります（4〜94%とされる）。出典：<a href="https://inchem.org/documents/icsc/icsc/eics0001.htm">ICSC 0001 Hydrogen</a>／<a href="https://en.wikipedia.org/wiki/Hydrogen_safety">Hydrogen safety（二次）</a></p>
+<div class="scale">
+<div class="seg ok"><b>FiH₂ 1〜3%</b>下限4%未満。マージンあり、病院研究の主流。ただし装置内部・漏洩部の局所濃度管理は別途必要。</div>
+<div class="seg ok"><b>FiH₂ 2.4%（Cole条件）</b>下限未満。健常者72時間までの安全性データあり（n=8と小規模）。</div>
+<div class="seg edge"><b>FiH₂ 4%前後</b>下限そのもの。「4%以下は安全」と言い切るのは危険。測定誤差・局所濃縮で跨ぎうる境界域。</div>
+<div class="seg danger"><b>出口 66%H₂＋33%O₂</b>混合気自体が燃焼〜爆轟範囲の組成に近い。防爆設計（逆火防止・漏洩検知・換気）が前提の領域。</div>
+<div class="seg danger"><b>出口 100% H₂</b>空気と混ざる過程で必ず75%→4%の帯を通過する層ができる。「上限超えだから爆発しない」は誤り。</div>
+</div>
+<details>
+<summary>詳しく読む：着火実験の反証と混合方式別のリスク</summary>
+<ul class="tight">
+<li><b>Ichikawaら 2023</b>（Medical Gas Research 13(2):43-48）：消費者庁に報告された水素吸入器爆発事故を調査し、主因は装置内部での水素漏洩と結論。市販3方式を含む着火実験で、<b>100% H₂発生器でも数分運転後に着火すると本体が破損する爆発が成立</b>しました。「75%超は酸素不足で爆発しない」というメーカー説明への直接の反証です（著者に低濃度装置メーカー関係者が含まれる点は利害関係として明記）。出典：<a href="https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.344972~guidelines-for-the-selection-of-hydrogen-gas-inhalers-based">Ichikawa et al. 2023</a></li>
+<li>同グループの2026年プレスリリース（MiZ・慶應）は事故情報データバンクの複数事案を紹介しますが、メーカー発の資料であり、一次資料としては上記査読論文と消費者庁データベース自体を優先すべきです［業者・利害関係］。出典：<a href="https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/">プレスリリース</a></li>
+<li>逆側のデータ：Zheng 2021では、密閉空間で2時間運転後の室内H₂は最大0.8%と報告。通常換気下では室内全体が4%に達しにくいことも事実です。リスクは「室内平均」ではなく「装置内・流路内・鼻先の局所濃度」で評価すべきです。</li>
+<li><b>予混合低濃度（ボンベ／ブレンダー、1〜4%）</b>：流路のどこでも下限未満に設計可能で最もリスクが低いが、ボンベ管理・コストがかかります。</li>
+<li><b>純H₂発生＋使用直前に空気希釈</b>：希釈点より上流（発生器内・チューブ内）は100%であり、漏洩・滞留が事故要因になります。希釈を「発生源直近」で行うかが設計の分かれ目です。</li>
+<li><b>H₂/O₂混合（2:1）そのまま供給</b>：流路内が最初から燃料＋酸化剤の混合気。逆火防止器、静電気対策、換気、火気厳禁が不可欠で、家庭・サロンへの無条件の転用を正当化する根拠にはなりません。</li>
+<li>共通事項：水素の最小着火エネルギーは極めて小さく静電気でも着火しうること、炎はほぼ無色で見えにくいこと。喫煙・ライター・ストーブ等の火気、換気不良の小部屋での長時間運転はどの方式でも避けるべきです。</li>
+</ul>
+</details>
+</div>
+
+<div class="band">
+<h2 class="sec">スペックと実吸入量がズレる5つの理由</h2>
+<div class="cards">
+<div class="card"><h4>1. 呼気相の無駄</h4><p>発生器は連続流ですが、呼吸周期の半分以上は呼気・休止。鼻カニューレではその間のガスは大気へ流れます。</p></div>
+<div class="card"><h4>2. 空気の巻き込み</h4><p>吸気流量（安静でも瞬間的に20〜30 L/min級）が供給流量を大きく上回り、毎吸気で大量の室内空気が混ざります。</p></div>
+<div class="card"><h4>3. 呼吸パターンの個人差</h4><p>口呼吸、呼吸数・一回換気量の変化、会話、睡眠でFiH₂は変動します（Ono 2012のばらつきが実証例）。</p></div>
+<div class="card"><h4>4. チューブ・漏れ</h4><p>カニューレのフィット、チューブ長・デッドスペース、接続部の漏れでも変わります。</p></div>
+<div class="card"><h4>5. 表示の定義違い</h4><p>「混合ガス総流量3,000（うちH₂ 2,000）」を「水素3,000」と読ませる表示など、表示方法自体の問題があります。</p></div>
+<div class="card"><h4>確認すべき4点</h4><p>①出口ガスの組成（純H₂か混合か）②想定FiH₂（実測か計算値か）③第三者測定の有無 ④安全機構（逆火防止・漏洩検知・自動停止）。</p></div>
+</div>
+<details>
+<summary>詳しく読む：表示と実測の乖離（公的機関の注意喚起）</summary>
+<p>国民生活センターは水素水分野で、表示濃度と実測の乖離、開封後の濃度低下を実測で示し注意喚起しました（吸入器ではなく水素水・生成器のテストですが、「スペック≠手元濃度」という構図は共通します）［一次／公的］。出典：<a href="https://kaden.watch.impress.co.jp/docs/news/1035501.html">国民生活センター 水素水テスト報道</a></p>
+</details>
 </div>
 </section>
 
-<section id="plateau">
-<h2>3. 飽和・頭打ちと、余剰分は呼気で排出されるという説明の根拠</h2>
-<p>これは<b>生理学的に根拠がある</b>。ただし言い方に精度が要る。</p>
-<ul>
-<li><b>ヘンリーの法則：</b>液体に溶けるガス量はそのガスの分圧に比例する。血中H₂濃度の天井は FiH₂（＝分圧）で決まり、装置の総発生量ではない。純H₂ 1気圧と平衡した水でさえ飽和は約1.6 mg/L（0.8 mM）であることが、溶解度の一次資料で示されている［一次に近い専門機関資料］。<br><span class="src">出典：<a href="https://molecularhydrogeninstitute.org/concentration-and-solubility-of-h2/">https://molecularhydrogeninstitute.org/concentration-and-solubility-of-h2/</a></span></li>
-<li><b>実測（Ono 2012、急性期脳虚血患者、3〜4%吸入、n=3＋再現性検討n=10）：</b>血中H₂濃度は吸入開始後<b>約20分でプラトー</b>に達し、その水準は動物実験で効果が報告された水準と同等だった。吸入を止めると<b>動脈血で約6分、静脈血で約18分でプラトーの10%まで低下</b>した。生理学的パラメータに有意な変化はなかった［一次／査読］。<br><span class="src">出典：<a href="https://link.springer.com/article/10.1186/2045-9912-2-21">https://link.springer.com/article/10.1186/2045-9912-2-21</a></span></li>
-<li><b>解釈：</b>
-<ul>
-<li>プラトー後は、取り込みと呼気排出が釣り合っている。<b>吸ったH₂の大部分は反応せず呼気に出ていく</b>という説明は、この急速なクリアランスと整合する。「余剰分は呼気で排出」は宣伝文句ではなく薬物動態の記述として正しい。</li>
-<li>ただし「だからいくら吸っても安全／無駄がない」にはならない。プラトーの<b>高さ</b>はFiH₂で上がりうるが、その臨床的意味（効果が上がるか）は未証明であり、FiH₂を上げるほど燃焼リスク側に近づく。</li>
-<li>長時間吸入の意味は「濃度が上がり続ける」ではなく「<b>プラトー濃度×時間が延びる（AUCが増える）</b>」。HYBRID IIの18時間やColeの72時間はこの発想である。</li>
-<li>なおOno 2012では、30分時点の血中濃度に個人間のばらつきが大きく、マスクの密着や声かけで改善したと報告されている。<b>投与デバイスの使い方で実効用量が変わる実証例</b>でもある。</li>
-</ul></li>
-</ul>
-</section>
-
-<section id="safety">
-<h2>4. 安全性の上限 ― 爆発範囲、安全マージン、混合方式のリスク</h2>
-<h3>基礎データ［公的機関］</h3>
-<ul>
-<li>国際化学物質安全性カード（ICSC 0001、水素）：<b>爆発限界 空気中 4〜75 vol%</b>、自動発火温度560℃、水への溶解度1.62 mg/L（非常に低い）、「ガス／空気混合気は爆発性」「高濃度では酸素置換による窒息」［一次／公的］。<br><span class="src">出典：<a href="https://inchem.org/documents/icsc/icsc/eics0001.htm">https://inchem.org/documents/icsc/icsc/eics0001.htm</a></span></li>
-<li>純酸素中では範囲はさらに広がる（4〜94%とされる）。したがって<b>「酸素と混ざっているから安全」ではなく、むしろ酸素富化は燃焼範囲を広げる方向</b>に働く点に注意が必要である。<br><span class="src">出典：<a href="https://en.wikipedia.org/wiki/Hydrogen_safety">https://en.wikipedia.org/wiki/Hydrogen_safety</a>（二次。数値はICSC等の一次資料と整合）</span></li>
-</ul>
-<h3>濃度ごとの安全マージンの考え方</h3>
-<table>
-<tr><th>吸入ガスの状態</th><th>爆発範囲との関係</th><th>評価</th></tr>
-<tr><td>FiH₂ 1〜3%（予混合・管理下）</td><td>下限4%未満</td><td>マージンあり。病院研究の主流。ただし装置内部・漏洩部の局所濃度管理は別途必要</td></tr>
-<tr><td>FiH₂ 2.4%（Cole条件）</td><td>下限未満</td><td>健常者72時間までの安全性データあり（n=8と小規模）</td></tr>
-<tr><td>FiH₂ ちょうど4%前後</td><td><b>下限そのもの</b></td><td>「4%以下は安全」と言い切るのは危険。測定誤差・局所濃縮で跨ぎうる境界域</td></tr>
-<tr><td>装置出口 66% H₂＋33% O₂</td><td><b>混合気自体が燃焼〜爆轟範囲の組成に近い</b>（H₂-空気系の爆轟範囲は約18〜59%とされる）</td><td>病院・管理下・防爆設計（逆火防止、漏洩検知、換気）が前提の領域。鼻先で空気に希釈されることはリスク低減要因だが、装置内・流路内は別</td></tr>
-<tr><td>装置出口 100% H₂</td><td>出口の外では空気と混ざり<b>必ず75%→4%の帯を通過する層ができる</b></td><td>「上限超えだから爆発しない」は誤り。下記実験参照</td></tr>
-</table>
-<h3>査読論文による反証</h3>
-<p><span class="tag">一次／査読</span><span class="tag warn">著者に低濃度装置メーカー関係者あり（利害関係）</span></p>
-<ul>
-<li>Ichikawaら 2023、<i>Medical Gas Research</i> 13(2):43-48：消費者庁に報告された水素吸入器爆発事故を調査し、主因は<b>装置内部での水素漏洩</b>と結論。市販3方式を含む着火実験で、<b>100% H₂発生器でも、数分運転後に着火すると本体が破損する爆発が成立</b>した。「75%超は酸素不足で爆発しない」というメーカー説明への直接の反証である。著者らは「発生源のすぐそばで下限未満に希釈する本質安全設計」を推奨する。<br><span class="src">出典：<a href="https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.344972~guidelines-for-the-selection-of-hydrogen-gas-inhalers-based">https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.344972~guidelines-for-the-selection-of-hydrogen-gas-inhalers-based</a></span></li>
-<li>同グループの2026年プレスリリース（MiZ・慶應）は消費者庁事故情報データバンクの複数事案（出力67〜100%機器での本体爆発等）を紹介するが、<b>これはメーカー発のプレスリリースであり、一次資料としては上記査読論文と消費者庁データベース自体を優先すべき</b>である［業者・利害関係］。<br><span class="src">出典：<a href="https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/">https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/</a></span></li>
-<li>逆側のデータもある：Zheng 2021のCOPD試験では、密閉空間で2時間運転後の室内H₂は最大0.8%だったと報告され、<b>通常換気下では室内全体が4%に達しにくい</b>ことも事実である。リスクは「室内平均」ではなく「装置内・流路内・鼻先の局所濃度」で評価すべき、というのが両者を統合した正確な理解である。</li>
-</ul>
-<h3>混合方式によるリスクの違い（整理）</h3>
-<ol>
-<li><b>予混合低濃度（ボンベ／ブレンダー、1〜4%）</b>：流路のどこでも下限未満に設計可能。最もリスクが低いが、ボンベ管理・コストがかかる。医療研究型。</li>
-<li><b>純H₂発生＋使用直前に空気希釈</b>：希釈点より上流（発生器内・チューブ内）は100%であり、漏洩・滞留が事故要因になる。希釈を「発生源直近」で行うかどうかが設計の分かれ目（Ichikawaらの指摘）。</li>
-<li><b>H₂/O₂混合（2:1）そのまま供給</b>：流路内が最初から燃料＋酸化剤の混合気であり、着火源があれば燃焼が完結する組成。逆火防止器（フラッシュバックアレスタ）、静電気対策、換気、火気厳禁が不可欠。中国の病院研究では管理下で使われたが、<b>家庭・サロンへの無条件の転用を正当化する根拠にはならない</b>。</li>
-<li>共通事項：水素の最小着火エネルギーは極めて小さく、静電気でも着火しうる。炎はほぼ無色で見えにくい。喫煙・ライター・ストーブ等の火気、換気不良の小部屋での長時間運転は、どの方式でも避けるべきである。</li>
-</ol>
-</section>
-
-<section id="gap">
-<h2>5. 「発生量（スペック）」と「実際に吸入される量・濃度」がズレる理由</h2>
-<ol>
-<li><b>呼気相の無駄：</b>発生器は連続流だが、人は呼吸周期の約半分以上が呼気・休止。鼻カニューレではその間のガスは大気へ流れる（リザーバ付きマスクでは一部回収できる）。</li>
-<li><b>室内空気の巻き込み（エントレインメント）：</b>低流量デバイスの宿命。吸気流量（安静でも瞬間的には20〜30 L/min級）が供給流量を大きく上回るため、毎吸気で大量の室内空気が混ざる。FiO₂の教科書的説明と同一［二次］。<br><span class="src">出典：<a href="https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998">https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998</a></span></li>
-<li><b>呼吸パターンの個人差：</b>口呼吸、呼吸数・一回換気量の変化、会話、睡眠でFiH₂は変動する。Ono 2012の血中濃度のばらつきとマスク密着の影響が実証例［一次／査読］。</li>
-<li><b>チューブ長・デッドスペース・漏れ：</b>カニューレのフィット、チューブ接続部の漏れでも変わる。</li>
-<li><b>表示の定義違い：</b>「混合ガス総流量3,000 mL/min（うちH₂ 2,000）」を「水素3,000 mL/min」と読ませる表示、「発生量」と「水素水の溶存量」の混同など、<b>表示方法自体の問題</b>。国民生活センターは水素水分野で、表示濃度と実測の乖離、開封後の濃度低下を実測で示し注意喚起した（吸入器ではなく水素水・生成器のテストだが、「スペック≠手元濃度」という構図は共通する）［一次／公的］。<br><span class="src">出典：<a href="https://kaden.watch.impress.co.jp/docs/news/1035501.html">https://kaden.watch.impress.co.jp/docs/news/1035501.html</a></span></li>
-</ol>
-<p><b>買い手／導入側が確認すべきは、カタログのmL/minではなく：</b>①出口ガスの組成（純H₂か、H₂/O₂混合か）、②想定FiH₂（メーカーが実測しているか、計算値か）、③第三者測定の有無、④安全機構（逆火防止、漏洩・圧力異常検知、自動停止）の4点である。</p>
-
-<h3>結論：「量が多ければ良い」と言い切れるか／薬機法</h3>
-<p><b>言い切れない。</b>理由は3点セットである：</p>
-<ol>
-<li><b>科学的理由：</b>ヒト用量反応が未確立（2章）。血中濃度はFiH₂でプラトーに達し、発生量を上げても比例して効く保証はない（3章）。</li>
-<li><b>安全的理由：</b>発生量・濃度を上げるほど、流路内・局所の燃焼リスク管理が重くなる（4章）。「多い＝良い」には「多い＝要管理」が必ず付随する。</li>
-<li><b>法的理由（日本）：</b>
-<ul>
-<li>市販の水素吸入器のほとんどは<b>薬機法上の医療機器として承認・認証された製品ではなく</b>、したがって<b>疾病の治療・予防・改善等の効能効果を広告・営業で謳うことはできない</b>。効能効果を標ぼうすれば未承認医療機器／医薬品的表示として薬機法違反の対象になりうるし、合理的な根拠のない健康効果表示は景品表示法（優良誤認）にも触れる。</li>
-<li>実際に消費者庁は2021年3月、水素水生成器の販売・レンタル4社に対し、「活性酸素除去・老化防止・疾病予防」等の表示を<b>合理的な根拠がない優良誤認</b>として景品表示法の措置命令を出した［一次／公的］。吸入器でも同じ論法が適用されうる。<br><span class="src">出典：<a href="https://www.caa.go.jp/notice/assets/representation_cms215_210330_1.pdf">https://www.caa.go.jp/notice/assets/representation_cms215_210330_1.pdf</a></span></li>
-<li>「心停止後症候群への水素ガス吸入療法」は2016年に<b>先進医療B</b>として実施されたが、HYBRID IIが73例で終了したことに伴い<b>2022年に先進医療Bの届出は取り下げられた</b>。「厚労省が認めた治療法」と現在の承認医療のように言うのは不正確である（取り下げは効果否定ではなく登録困難による、という点も同時に正確に言うべきである）。<br><span class="src">出典：<a href="https://www.ismz.co.jp/suiso-kihon/index.html">https://www.ismz.co.jp/suiso-kihon/index.html</a>（メーカーサイトだが厚労省PDFへのリンクと経緯の記述を含む。経緯自体はHYBRID II論文と整合）</span></li>
-</ul></li>
-</ol>
-</section>
-
-<section id="industries">
-<h2>6. 業界別エビデンスマップ ― 医療・健康ウェルネス・美容皮膚・スポーツ</h2>
-<div class="notice"><b>⚠ このマップの読み方</b>：ここでは、出典レポート（調査日：2026年12月9日）に記載された研究を分野別に振り分けたものです。<b>「その分野で使用・研究されている事実」と「効果が証明されたこと」は別</b>です。特にスポーツ・美容・健康ウェルネス分野では、<b>吸入の直接研究は乏しく、水素水・入浴などの研究が中心</b>であり、<b>美容については吸入のRCTは本レポートには記載されていません</b>。本レポートに無い具体的な研究名・数値は追加していません。医療機器ではない製品について、分野を問わず効能効果を謳うことはできません。</div>
-
-<div class="tabs" role="tablist" aria-label="業界別エビデンス">
+<!-- ================= 業界別エビデンス ================= -->
+<section class="tabpanel bigpanel" id="bt-ind" role="tabpanel">
+<div class="band">
+<h2 class="sec">業界別エビデンスマップ ― 医療・健康・美容・スポーツ</h2>
+<div class="notice" style="margin-top:10px"><b>⚠ このマップの読み方</b>：<b>「その分野で使用・研究されている事実」と「効果が証明されたこと」は別</b>です。各研究カードには投与方法（吸入／水素水／入浴／外用）を必ず表示しています。<b>水素水や入浴の研究結果を、水素吸入のエビデンスとして扱わないでください。</b>否定的結果（有意差なし）の研究もカードに入れています。医療機器ではない製品について、分野を問わず効能効果を謳うことはできません。</div>
+<div class="tabs small" role="tablist" aria-label="業界別エビデンス">
 <button class="tab" role="tab" aria-selected="true" data-panel="ind-medical">医療</button>
 <button class="tab" role="tab" aria-selected="false" data-panel="ind-health">健康ウェルネス</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="ind-beauty">美容皮膚</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="ind-beauty">美容・皮膚</button>
 <button class="tab" role="tab" aria-selected="false" data-panel="ind-sports">スポーツ</button>
 </div>
-
+<div class="subwrap">
 <div class="tabpanel active" id="ind-medical" role="tabpanel">
-<h3>医療分野</h3>
-<p>本レポートの研究エビデンスの中心は医療分野です。ただし、ほぼすべて<b>病院内・患者対象・医療管理下</b>の研究であり、民生用吸入器がそのまま研究用になるわけではありません。</p>
-<table>
+<p>研究エビデンスの中心は医療分野です。ただし、ほぼすべて<b>病院内・患者対象・医療管理下</b>の研究であり、民生用吸入器がそのまま研究用になるわけではありません。ヒトの用量反応は未確立です（詳細は「量の真実」タブ）。</p>
+<div class="tscroll"><table>
 <tr><th>研究</th><th>条件</th><th>結果・位置づけ</th></tr>
 <tr><td>Ohsawaら 2007（ラット）</td><td>1%、2%、4%（O₂ 30%と混合）を120分吸入</td><td>脳障害抑制を報告。用量依存性は明確でなく「dose-dependent effect: No」</td></tr>
 <tr><td>Ono 2012</td><td>急性期脳虚血患者、3〜4%吸入、n=3＋再現性検討n=10</td><td>血中濃度は約20分でプラトー。動脈血で約6分、静脈血で約18分でプラトーの10%まで低下</td></tr>
 <tr><td>Ono 2017ほか脳梗塞研究</td><td>3%を1日2回・1時間</td><td>用量比較ではない</td></tr>
-<tr><td>HYBRID II（二重盲検RCT、n=73）</td><td>心停止後昏睡患者、2% H₂＋酸素を18時間、人工呼吸器経由</td><td>主要評価項目は56% vs 39%、p=0.15で有意でなし。予定360例に対し73例で早期終了</td></tr>
+<tr><td>HYBRID II（二重盲検RCT、n=73）</td><td>心停止後昏睡患者、2% H₂＋酸素を18時間、人工呼吸器経由</td><td>主要評価項目は56% vs 39%、p=0.15で有意差なし。予定360例に対し73例で早期終了</td></tr>
 <tr><td>Cole 2021（Phase 1、n=8、健常成人）</td><td>2.4%、15 L/min、高流量鼻カニューレで24〜72時間</td><td>安全性試験。有効性や用量反応の試験ではない</td></tr>
 <tr><td>Guanら 2020（COVID-19、n=90）</td><td>66% H₂／33% O₂、鼻カニューレ</td><td>呼吸困難の改善を報告。非ランダム化・オープンラベルでデザインは弱い</td></tr>
 <tr><td>Zhengら 2021（COPD急性増悪、二重盲検RCT、n=108）</td><td>H₂/O₂混合ガス 3 L/minを1日6〜8時間×7日</td><td>自覚症状スコアは有意に改善。肺機能・血液ガス・SpO₂に有意差なし</td></tr>
-</table>
-<p>医療研究用では、濃度の正確さと再現性が最優先であり、方式よりも「予混合ボンベガス＋人工呼吸器／ブレンダー」か、医療管理下の専用発生装置が使われてきました。なお「心停止後症候群への水素ガス吸入療法」の先進医療B届出は2022年に取り下げ済みです。</p>
+</table></div>
+<p class="small">医療研究用では、濃度の正確さと再現性が最優先であり、「予混合ボンベガス＋人工呼吸器／ブレンダー」か、医療管理下の専用発生装置が使われてきました。なお「心停止後症候群への水素ガス吸入療法」の先進医療B届出は2022年に取り下げ済みです。</p>
 </div>
 
 <div class="tabpanel" id="ind-health" role="tabpanel">
-<h3>健康ウェルネス分野</h3>
-<ul>
-<li><b>健常者・家庭用／サロン用の用量反応データは特にありません。</b>本レポートの試験はほぼすべて病院内・患者対象・医療管理下であり、家庭用セッション（例：30〜60分）への外挿は研究の範囲外です。</li>
-<li>健常成人を対象としたものとして Cole 2021（2.4%、24〜72時間、n=8）がありますが、これは<b>安全性試験</b>であり、有効性の試験ではありません。</li>
-<li>健康分野で言及される水素の研究には、吸入ではなく<b>水素水</b>に関するものも含まれます。国民生活センターは水素水分野で表示濃度と実測の乖離を注意喚起しており、消費者庁は2021年3月に水素水生成器の販売・レンタル4社へ景品表示法の措置命令を出しています。「使用されている事実」と「効果が証明されたこと」は分けて扱ってください。</li>
-<li>営業上の正確な位置づけは「本機は医療機器ではありません。病気の治療や予防を目的とした製品ではありませんが、毎日のリフレッシュや休息時間のお供としてご提案しています」です。</li>
-</ul>
+<h3 class="sub">健康ウェルネス ― エビデンスの強さ</h3>
+<div class="meter"><div class="cells"><span class="cell on mid"></span><span class="cell on mid"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div><span class="mlabel">弱〜中等度（予備的）</span></div>
+<div class="notice"><b>⚠ 健康分野のヒトRCTは、ほぼすべて「水素水飲用」です。</b>健常者の抗酸化・疲労・睡眠・QOLを主要評価項目にした<b>水素ガス吸入のRCTは、本調査では確認できませんでした</b>。水素水では脂質・糖代謝マーカーが「小さく動く」方向でRCTとメタ分析が一致しつつありますが、効果量は小さく、対象は代謝異常のある集団が中心です。</div>
+<div class="rcards">
+<article class="rcard"><h4>LeBaron et al. 2020 ― メタボへの高濃度水素水（代表的RCT）</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検RCT</span><span class="chip">n=60</span><span class="chip">24週間</span></div>
+<p>メタボリックシンドローム男女60名。高濃度水素水（1日 &gt;5.5ミリモル）で、プラセボ比でコレステロール・血糖の有意な低下、HbA1c・炎症指標の改善（P&lt;0.05）。BMI等は傾向にとどまる。</p>
+<p class="lim">限界：この分野で最長級でもn=60。代替マーカー中心で臨床アウトカムは未検証。用量は一般的な市販水素水より高濃度で、そのまま外挿できません。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102907/">Diabetes Metab Syndr Obes 2020（PMC）</a></p></article>
+<article class="rcard"><h4>Sim et al. 2020 ― 健常者の抗酸化（全体では差なし）</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検RCT</span><span class="chip">n=38</span><span class="badge2 b-neg">全体では有意差なし</span></div>
+<p>健常成人に水素水1.5 L/日×4週間。主要な抗酸化指標（BAP、d-ROMs、8-OHdG）の変化は<b>全体では群間差なし</b>。30歳以上の層でのみBAP増加が大きかった（P=0.028）。</p>
+<p class="lim">限界：陽性所見は年齢サブグループと細胞・遺伝子レベルの副次解析が中心。n=38・4週間。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7376192/">Scientific Reports 2020（PMC）</a></p></article>
+<article class="rcard"><h4>Kajiyama et al. 2008 ― 糖尿病／耐糖能異常の脂質・糖代謝</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=36</span><span class="chip">8週間</span></div>
+<p>水素水900 mL/日。修飾LDL −15.5%（P&lt;0.01）、small dense LDL −5.7%、尿中8-イソプロスタン −6.6%。IGT 6名中4名で糖負荷試験が正常化。</p>
+<p class="lim">限界：<b>総コレステロール・通常のLDL-C・HDL-C・中性脂肪には有意な効果なし</b>。対象は健常者ではなく糖尿病／予備群で、一般化できません。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/19083400/">Nutrition Research 2008（PubMed）</a></p></article>
+<article class="rcard"><h4>Mizuno et al. 2017 ― 気分・不安・自律神経</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=26</span><span class="chip">各期4週間</span></div>
+<p>水素水600 mL/日（0.8〜1.2 ppm）。気分・不安尺度K6の変化率と安静時交感神経活動の変化率がプラセボ期より有意に低かった。</p>
+<p class="lim">限界：n=26。「睡眠が良くなる」ことを主要評価項目として証明した試験ではなく、睡眠・疲労は副次的な位置づけです。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5806445/">Medical Gas Research 2017（PMC）</a></p></article>
+<article class="rcard"><h4>Zanini et al. 2021 ― 70歳以上の6か月水素水</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">RCTパイロット</span><span class="chip">n=40</span><span class="chip">6か月</span></div>
+<p>水素水0.5 L/日（15 ppm）。テロメア長に有意な交互作用（P=0.049）、椅子立ち上がり改善（P=0.01）。</p>
+<p class="lim">限界：<b>顔面皮膚所見・睡眠・QOL・認知・体組成・血圧等は群間差なし</b>。境界域の有意性で多重性に注意。15 ppmは一般的市販水素水と異なります。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/34601077/">Experimental Gerontology 2021（PubMed）</a></p></article>
+<article class="rcard"><h4>電解水素水RCT 2024 ― 大規模でも主所見はサブグループ依存</h4>
+<div class="meta"><span class="badge2 b-water">水素水（電解）</span><span class="badge2 b-meta">二重盲検RCT</span><span class="chip">n=181</span><span class="chip">3か月</span></div>
+<p>メタボ／予備群181名。ウエスト周囲径の有意な減少は身体活動量が高い参加者のサブグループに限られ、全体での明確な有意差は限定的だったと著者らは報告。</p>
+<p class="lim">限界：「誰にでも効く」という読みはできません。特定メーカー製機器の水が対象。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10886336/">Antioxidants 2024（PMC）</a></p></article>
+<article class="rcard"><h4>脂質メタ分析（Todorovic et al. 2023）</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">メタ分析</span><span class="chip">7 RCT・256名</span></div>
+<p>総コレステロール・LDL・中性脂肪に有意な低下（p=0.01）だが効果は<b>小〜中等度</b>（SMD：TC −0.23、LDL −0.22、TG −0.38）。</p>
+<p class="lim">補足：より新しいメタ分析（13 RCT・757名）でも「統計的には検出できるが臨床的には控えめな低下」で、脂質低下療法として日常使用を正当化する水準ではないとされています。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9967957/">Pharmaceuticals 2023（PMC）</a>／<a href="https://pubmed.ncbi.nlm.nih.gov/41888952/">脂質メタ分析（PubMed）</a></p></article>
+<article class="rcard"><h4>総合システマティックレビュー（Dhillon et al. 2024）</h4>
+<div class="meta"><span class="badge2 b-meta">システマティックレビュー</span><span class="chip">ヒト研究25件</span></div>
+<p>運動・肝機能・心血管・メンタルヘルス等で「予備的結果は有望」としつつ、結論は<b>「裏付けには、より大規模で厳密な方法論の研究が必要」</b>。</p>
+<p class="lim">位置づけ：分野全体がまだ予備的段階という総括です。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10816294/">Int J Mol Sci 2024（PMC）</a></p></article>
+</div>
 </div>
 
 <div class="tabpanel" id="ind-beauty" role="tabpanel">
-<h3>美容皮膚分野</h3>
-<ul>
-<li><b>本レポートには、美容分野における水素吸入のRCTは記載されていません。</b>「吸入で美容効果が証明された」とは言えません。</li>
-<li>美容・皮膚の文脈で参照される水素の研究・製品は、吸入ではなく<b>水素水（飲用）や入浴</b>に関するものが中心です。例えば Hatae &amp; Miwa 2021 は、隔膜のない直流電解ボトル（飲用水素水用）で大阪市の水道水を実測し、遊離塩素は0.18→0.12 mg/Lへ低下、オゾンは検出限界（&lt;0.05 mg/L）未満だったと報告しています（単一製品・条件での結果）。これは吸入の美容効果を示す研究ではありません。</li>
-<li>サロン等の業務用では PEM式が運用上現実的と整理されていますが、それは電解液管理がない等の<b>運用面</b>の話であり、美容効果の証明ではありません。効能効果の案内は薬機法の範囲内に限ります。</li>
-</ul>
+<h3 class="sub">美容・皮膚 ― エビデンスの強さ</h3>
+<div class="meter"><div class="cells"><span class="cell on low"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div><span class="mlabel">非常に弱い（予備的以下）</span></div>
+<div class="notice"><b>⚠ 水素ガス「吸入」による美容・皮膚を主要評価項目にしたヒト研究は、本調査では確認できませんでした。</b>この分野のヒト研究は<b>入浴・外用・水素水飲用</b>のいずれかで、陽性報告はn=4〜15・対照なし観察が中心です。しわ・シミ・UVダメージについてヒトでの証明はなく、根拠の中心は細胞・動物実験です。<b>水素水・入浴の研究を吸入の美容効果の根拠に流用することはできません。</b></div>
+<div class="rcards">
+<article class="rcard"><h4>Kato et al. 2012 ― 入浴としわ（ヒトはn=6・対照なし）</h4>
+<div class="meta"><span class="badge2 b-bath">入浴</span><span class="chip">ヒトn=6</span><span class="chip">3か月</span><span class="badge2 b-neg">対照なし</span></div>
+<p>水素水入浴（0.2〜0.4 ppm、毎日3か月）。ヒトでは6名中4名で首後部のしわが改善したと評価。I型コラーゲン合成1.85〜2.03倍などの数字は<b>細胞実験</b>の結果です。</p>
+<p class="lim">限界：ヒト部分は対照・盲検なし。「コラーゲンが増えた」はヒト皮膚で測った結果ではありません。UVダメージ抑制もヒトでは未検証。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/22070900/">J Photochem Photobiol B 2012（PubMed）</a></p></article>
+<article class="rcard"><h4>Asada et al. 2019 ― 入浴とシミ・内臓脂肪（n=4）</h4>
+<div class="meta"><span class="badge2 b-bath">入浴</span><span class="chip">n=4</span><span class="badge2 b-neg">対照なし</span></div>
+<p>水素水入浴（41℃、300〜310 μg/L、10分/日）。シミが「著しく小さく・薄くなった」と記述。女性2名で内臓脂肪面積 47→36 cm²、腹囲 91→82 cm。</p>
+<p class="lim">限界：n=4（体組成は実質2名）で統計的検証に耐える規模ではありません。1名では空腹時血糖が+13.6%上昇していたことも併記されています。</p>
+<p class="src">出典：<a href="https://rcastoragev2.blob.core.windows.net/1afe9dd633ec84cda8a8f2f3049fd478/PMC6607864.pdf">Medical Gas Research 2019（PMC PDF）</a></p></article>
+<article class="rcard"><h4>Tanaka &amp; Miwa 2022 ― 入浴＋湿布としわ・シミ（n=5）</h4>
+<div class="meta"><span class="badge2 b-bath">入浴</span><span class="badge2 b-top">外用（湿布）</span><span class="chip">n=5</span><span class="badge2 b-neg">対照なし</span></div>
+<p>41℃の水素豊富温水に10分/日入浴＋水素水タオルの皮膚湿布（11〜98日）。しわの程度 3.14→1.52、シミの程度 3.48→1.74（いずれもp&lt;0.001）と著者らは報告。</p>
+<p class="lim">限界：評価は部位数を単位としており人数の少なさを補えません。入浴と湿布の併用で、どちらの寄与か分離できません。</p>
+<p class="src">出典：<a href="https://www.mdpi.com/2673-4141/3/2/11">Hydrogen 2022（MDPI）</a></p></article>
+<article class="rcard"><h4>Zhu et al. 2018 ― 乾癬への入浴（対照付き・最大級）</h4>
+<div class="meta"><span class="badge2 b-bath">入浴</span><span class="badge2 b-meta">並行対照試験</span><span class="chip">n=75</span><span class="chip">8週間</span></div>
+<p>乾癬患者で入浴群41名 vs 対照群34名。PASI75達成 24.4% vs 2.9%（Pc=0.022）、PASI50達成 56.1% vs 17.7%、かゆみも有意に改善。</p>
+<p class="lim">限界：<b>非盲検</b>。対象は美容目的の健常者ではなく乾癬患者であり、「シミ・しわ改善」の根拠にはなりません（疾患治療の研究です）。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/29795283/">Scientific Reports 2018（PubMed）</a></p></article>
+<article class="rcard"><h4>Hu et al. 2024 ― アトピー性皮膚炎への入浴パイロット（n=6）</h4>
+<div class="meta"><span class="badge2 b-bath">入浴</span><span class="chip">n=6</span><span class="badge2 b-neg">対照なし</span></div>
+<p>アトピー性皮膚炎患者6名が8週間入浴。浸かれる部位の皮疹重症度とかゆみが改善したと報告。中止で悪化し再開で再改善した1例も提示。</p>
+<p class="lim">限界：著者ら自身が「結論づけるには大規模・長期のRCTが必要」と明記。疾患治療の研究であり美容目的への外挿はできません。TEWLは要旨で「増加」と記載され、バリア改善と単純には読めません。</p>
+<p class="src">出典：<a href="https://www.sciencedirect.com/science/article/pii/S2212958823000848">Advances in Integrative Medicine（ScienceDirect）</a></p></article>
+<article class="rcard"><h4>Debkowska et al. 2025 ― 水素水の外用（顔面）パイロット</h4>
+<div class="meta"><span class="badge2 b-top">外用</span><span class="chip">n=15</span><span class="chip">4週間</span><span class="badge2 b-neg">対照なし</span></div>
+<p>健常成人15名に水素水を局所施術。毛穴の目立ちが有意に減少（特に若年層）。ポルフィリン量は減少傾向だが<b>有意差なし</b>。</p>
+<p class="lim">限界：対照群なし・追跡が短い。施術の手技自体の影響と水素の効果を分離できません。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/40563361/">Antioxidants 2025（PubMed）</a></p></article>
+<article class="rcard"><h4>Chilicka et al. 2021 ― 外用洗浄とニキビ／皮脂</h4>
+<div class="meta"><span class="badge2 b-top">外用（洗浄）</span><span class="chip">女性30名＋対照30名</span><span class="chip">週1回×4回</span></div>
+<p>水素生成装置による「水素洗浄」施術で、全3部位で皮脂の有意な減少、一部部位で水分増加・pH変化。</p>
+<p class="lim">限界：プラセボ施術との比較ではなく、アルカリ水を使う施術のため「水素そのもの」の効果と分離できません。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/33535651/">Healthcare 2021（PubMed）</a></p></article>
+<article class="rcard"><h4>否定的結果：Zanini et al. 2021 ― 顔面皮膚は差なし</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">RCT</span><span class="chip">n=40</span><span class="chip">6か月</span><span class="badge2 b-neg">有意差なし</span></div>
+<p>70歳以上40名が水素水（15 ppm、0.5 L/日）を6か月飲用しても、<b>顔面皮膚所見に群間差はありませんでした</b>。</p>
+<p class="lim">位置づけ：顔面皮膚を評価した最も本格的なRCTは、この「差なし」という結果です（健康タブにも掲載）。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/34601077/">Experimental Gerontology 2021（PubMed）</a></p></article>
+</div>
 </div>
 
 <div class="tabpanel" id="ind-sports" role="tabpanel">
-<h3>スポーツ分野</h3>
-<ul>
-<li><b>本レポートには、スポーツ分野における水素吸入の具体的な研究（研究名・数値）は記載されていません。</b>吸入の直接研究は乏しい分野であり、「スポーツで効果が証明された」とは言えません。</li>
-<li>ジム等での使用は、業務用（サロン・ジム・クリニックの自費サービス等）として<b>導入・運用の文脈</b>で整理されています。電解液管理がなく、純水補充と定期メンテで回せるPEM式が運用上は最も現実的ですが、導入台数分の換気・火気管理・消耗スタック交換費を見込む必要があります。</li>
-<li>スポーツ施設での案内でも、効能効果の案内は薬機法の範囲内に限ります。「使用されている事実」と「効果が証明されたこと」は別である点にご注意ください。</li>
-</ul>
+<h3 class="sub">スポーツ ― エビデンスの強さ</h3>
+<div class="meter"><div class="cells"><span class="cell on"></span><span class="cell on"></span><span class="cell on"></span><span class="cell"></span><span class="cell"></span></div><span class="mlabel">弱〜中等度（疲労感・乳酸に限れば中等度寄り）</span></div>
+<article class="rcard" style="margin:12px 0">
+<h4>まず結論：メタ分析3件の要約</h4>
+<div class="meta"><span class="badge2 b-meta">メタ分析</span></div>
+<p><b>主観的疲労（RPE）と血中乳酸は「小さく」有意に低下</b>（Zhou 2023：RPE SMD −0.38、乳酸 SMD −0.42）。一方、<b>VO₂max・持久パフォーマンス・筋力は有意差なし</b>（VO₂max SMD 0.09、持久力 SMD 0.01）。2024年メタ分析でも下肢の瞬発力・RPE・乳酸は小さく有意でしたが、有酸素持久力・筋力は有意差なし／trivialでした。酸化ストレスマーカーd-ROMsは有意差なし（Li 2024）。</p>
+<p class="lim">注意：各メタ分析に含まれる個別試験は重複しており、「メタ分析が3件＝証拠が3倍」ではありません。個別試験はn=8〜20前後のクロスオーバーが大半です。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/36819697/">Zhou et al. 2023, Front Nutr</a>／<a href="https://pubmed.ncbi.nlm.nih.gov/38903627/">Front Nutr 2024 メタ分析</a>／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10999621/">Li et al. 2024（PMC）</a></p></article>
+<div class="rcards">
+<article class="rcard"><h4>Aoki et al. 2012 ― エリートサッカー選手への水素水</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=10</span><span class="chip">エリート</span></div>
+<p>運動前に水素水計1,500 mL。プラセボで上昇した血中乳酸が水素水では抑制され、ピークトルクの初期低下もみられなかった。</p>
+<p class="lim">限界：<b>酸化傷害マーカー（d-ROMs、BAP）とCKには有意な変化なし</b>。n=10のパイロット。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3395574/">Medical Gas Research 2012（PMC）</a></p></article>
+<article class="rcard"><h4>Botek et al. 2022 ― 筋トレ後の乳酸・筋肉痛</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=12</span></div>
+<p>水素水1,260 mL（運動前・中・後）。乳酸は運動中盤・直後で低値（5.3／5.1 vs 6.5／6.3 mmol/L）、24時間後の筋肉痛VASも低かった（26 vs 41 mm、p=0.002）。</p>
+<p class="lim">限界：n=12、単回セッションへの急性効果のみ。長期摂取や競技パフォーマンスへの効果は示していません。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/33555824/">J Strength Cond Res 2022（PubMed）</a></p></article>
+<article class="rcard"><h4>Sládečková et al. 2024 ― エリートフィンスイマーの回復</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=12</span><span class="chip">エリート</span></div>
+<p>水素水を4日間摂取し同日2セッション実施。12時間後時点でCK（156 vs 190 U/L）、筋肉痛、ジャンプ高がいずれも水素水が良好。</p>
+<p class="lim">限界：差はいずれも小さく境界域の有意性。主に12時間後時点の差で、24時間後まで一貫しません。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/38681143/">Front Physiol 2024（PubMed）</a></p></article>
+<article class="rcard"><h4>Zhou et al. 2024 ― 8日間の水素水：回復指標は差なし</h4>
+<div class="meta"><span class="badge2 b-water">水素水</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=18</span><span class="badge2 b-neg">回復指標は有意差なし</span></div>
+<p>総パワー出力と総反復回数は水素水が有意に高かった。一方、<b>ジャンプ高・主観的回復・筋肉痛VASは24・48時間後とも有意差なし</b>。</p>
+<p class="lim">著者らも「水素水だけでは筋肉痛・疲労からの回復促進には不十分かもしれない」と結論。リカバリー目的で引用する場合はこの陰性部分を省略できません。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11491356/">Front Physiol 2024（PMC）</a></p></article>
+<article class="rcard"><h4>Shibayama et al. 2020 ― 運動後の水素ガス吸入</h4>
+<div class="meta"><span class="badge2 b-inh">吸入（最大約4.08%）</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=8</span><span class="chip">回復期60分</span></div>
+<p>激しい運動後の回復期に鼻カニューラで吸入。尿中8-OHdG排泄率の増加が有意に抑制され、ジャンプ高の低下も抑制された（いずれもP&lt;0.05）。</p>
+<p class="lim">限界：n=8と極めて小規模。<b>その他のパフォーマンスや血液マーカーには群間差なし</b>で、陽性は2指標のみです。</p>
+<p class="src">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/33380581/">Medical Gas Research 2020（PubMed）</a></p></article>
+<article class="rcard"><h4>Ostojicグループ 2019 ― 7日間の吸入とランニング</h4>
+<div class="meta"><span class="badge2 b-inh">吸入 4%</span><span class="badge2 b-meta">二重盲検クロスオーバー</span><span class="chip">n=20</span><span class="chip">20分/日×7日</span></div>
+<p>4%水素を20分/日・7日間吸入。最大漸増テストでのピーク走速度が空気吸入に比べ最大4.2%増加（P=0.05）。</p>
+<p class="lim">限界：パイロット試験で主要所見のP値は0.05と境界域。著者らもアスリート環境での追加評価が必要としています。</p>
+<p class="src">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6945053/">Biology of Sport 2019（PMC）</a></p></article>
+<article class="rcard"><h4>Kawamura et al. 2018 ― 水素入浴は効果なし（否定的結果）</h4>
+<div class="meta"><span class="badge2 b-bath">入浴</span><span class="badge2 b-meta">クロスオーバー</span><span class="chip">n=9</span><span class="badge2 b-neg">効果なし</span></div>
+<p>下り坂走の後に水素入浴（20分/日×1週間）。<b>筋肉痛VAS、好中球の動態・機能、筋損傷・炎症マーカーのいずれにも水素浴の影響は認められませんでした</b>。</p>
+<p class="lim">位置づけ：n=9で「効果がないことの証明」にはなりませんが、「入浴で回復する」と一般化できないことは示しています。同じグループの2016年先行研究とは結果が一致していません。</p>
+<p class="src">出典：<a href="https://doi.org/10.3390/antiox7100127">Antioxidants 2018（DOI）</a></p></article>
+</div>
+</div>
+</div>
+<details>
+<summary>詳しく読む：分野別エビデンス強さの総括表</summary>
+<div class="tscroll"><table>
+<tr><th>観点</th><th>健康ウェルネス</th><th>美容・皮膚</th><th>スポーツ</th></tr>
+<tr><td>ヒト研究の件数・規模</td><td>RCT複数（n=36〜181）、最長24週〜6か月</td><td>大半が n=4〜15。対照付きは乾癬75名が最大級</td><td>個別試験は n=8〜20 が中心だが、メタ分析が3件ある</td></tr>
+<tr><td>メタ分析の有無</td><td>あり（脂質）。効果は小〜中等度／臨床的には控えめ</td><td><b>なし</b>（美容目的の統合解析は確認できず）</td><td>あり（3件）。結論が概ね一致</td></tr>
+<tr><td>再現性</td><td>脂質低下の方向は複数試験で一致。抗酸化は不一致</td><td>低い。同一グループの小規模報告が多い</td><td>RPE・乳酸低下と持久力への無効は複数メタ分析で一致</td></tr>
+<tr><td>否定的結果</td><td>Sim 2020（全体で抗酸化指標は差なし）、EHW 2024（サブグループ限定）</td><td>Zanini 2021（顔面皮膚は差なし）</td><td>Zhou 2024（回復指標は差なし）、Kawamura 2018（入浴は無効）、各メタ分析（VO₂max等は差なし）</td></tr>
+<tr><td>投与方法の内訳</td><td>ほぼ水素水。吸入RCTは乏しい</td><td>入浴・外用・飲用。<b>吸入はなし</b></td><td>水素水が最多、吸入もあり、入浴は不一致</td></tr>
+<tr><td>総合評価</td><td><b>弱〜中等度（予備的）</b></td><td><b>非常に弱い</b></td><td><b>弱〜中等度（疲労感・乳酸に限れば比較的一貫）</b></td></tr>
+</table></div>
+<p class="small">全分野共通の注意：多くの試験はn=8〜60、期間は単回〜24週間、単一施設・単一研究グループが多く再現性は限定的。濃度・製法・投与タイミングが研究ごとにバラバラで用量反応関係は確立していません。測られているのは主に代替マーカーであり、疾病の発症・死亡等のハードエンドポイントを示したヒト研究はありません。</p>
+</details>
 </div>
 </section>
 
-<section id="methods">
-<h2>7. 方式比較 ― PEM式とその他の方式</h2>
-<h3>7-1 原理</h3>
-<table>
+<!-- ================= 方式比較 ================= -->
+<section class="tabpanel bigpanel" id="bt-method" role="tabpanel">
+<div class="band">
+<h2 class="sec">方式比較 ― PEM式とその他の方式</h2>
+<p>ポイントは「電解質が何か」と「水素と酸素を分離できるか」です。まず4枚のカードで全体像を掴んでください。</p>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+<div class="mcard m-pem"><h4>PEM／SPE式</h4>
+<span class="chip">電解質：固体高分子膜</span><span class="chip">使う水：純水・精製水</span><span class="chip">ガス：分離して取出可</span><span class="chip">価格帯：高い</span>
+<ul>
+<li>膜そのものが電解質。H⁺だけが膜を通過し、ガスと液体は混ざらない</li>
+<li>電解液（KOH等）が不要で、電解液交換なし・漏れの心配なし</li>
+<li>高純度H₂（99.9%以上）が得られ、小型化に最も有利</li>
+<li>弱点：膜と貴金属触媒が高コスト。純水管理・膜劣化・Ca/Mg汚染（スケール）に注意</li>
+</ul>
+<p><b>※自社ETERNA製品（Hydro Force II／HF1000）はこのPEM式です。HF2は水素と酸素を分離し、水素のみを供給する分離型です。</b></p>
+</div>
+<div class="mcard m-alk"><h4>アルカリ水電解式</h4>
+<span class="chip">電解質：KOH／NaOH水溶液</span><span class="chip">使う水：補給用（純水が望ましい）</span><span class="chip">ガス：隔膜で分離</span><span class="chip">価格帯：産業用は安い</span>
+<ul>
+<li>多孔質隔膜で分離するが、PEM膜よりガス遮断性が低くクロスオーバーの課題</li>
+<li>電解液ミスト（KOHエアロゾル）の同伴対策が必須</li>
+<li>工業用では安く長寿命（DOE 2022：スタック寿命60,000時間、約$500/kW）</li>
+<li>強アルカリの取り扱い自体が家庭・サロンでは負担とリスク</li>
+</ul>
+</div>
+<div class="mcard m-sei"><h4>アルカリイオン整水器型</h4>
+<span class="chip">電解質：水道水のミネラル分</span><span class="chip">使う水：水道水可</span><span class="chip">ガス：隔膜あり（陰極室／陽極室）</span><span class="chip">価格帯：安い</span>
+<ul>
+<li>家庭用電解水生成器の古典方式。水道水可（むしろミネラルが必要）</li>
+<li>塩素／次亜塩素酸は、水道水中のCl⁻が陽極で酸化される条件で起こりやすい</li>
+<li>構造は単純で安いが、電極へのスケール付着が早く、洗浄・カートリッジ交換がランニングコストに</li>
+</ul>
+</div>
+<div class="mcard m-single"><h4>中性塩電解／隔膜なし単室式</h4>
+<span class="chip">電解質：NaCl等を添加、または無添加</span><span class="chip">使う水：水道水可の製品が多い</span><span class="chip">ガス：最初から混合（分離不可）</span><span class="chip">価格帯：安い</span>
+<ul>
+<li>H₂とO₂が最初から2:1で混合して出てくる。出力は「純水素」ではない</li>
+<li>「水素○○mL/min」表示が混合ガス総量なのかH₂分なのか必ず確認が必要</li>
+<li>副生成物リスクが最も設計依存。ただし良設計品では実測で検出限界未満の例も（詳しくは下の「詳しく読む」）</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>詳しく読む：原理の対比表</summary>
+<div class="tscroll"><table>
 <tr><th>方式</th><th>電解質</th><th>運ばれるイオン</th><th>隔膜</th><th>使える水</th><th>触媒・電極</th></tr>
 <tr><td><b>PEM／SPE式</b></td><td><b>固体高分子膜そのもの</b>（Nafion等のパーフルオロスルホン酸膜）。液体電解質なし</td><td>H⁺（プロトン）が陽極→陰極へ</td><td>膜自体が隔壁</td><td><b>純水・精製水（イオン交換水）が原則</b>。水道水のCa/Mgや塩素は膜を劣化・汚染させる</td><td>白金（陰極）、イリジウム系（陽極）等の貴金属、チタン基材</td></tr>
 <tr><td><b>アルカリ水電解式</b></td><td><b>KOHまたはNaOH水溶液（工業用は20〜30%級）</b></td><td>OH⁻が陰極→陽極へ</td><td>多孔質隔膜（ガス混合を防ぐ）</td><td>電解液自体が導電体。水は補給用（純水が望ましい）</td><td>ニッケル系が主流。貴金属不要で安い</td></tr>
-<tr><td><b>アルカリイオン整水器型</b>（家庭用電解水生成器の古典方式）</td><td>水道水中のミネラル分自体（＋機種により電解促進剤）</td><td>水中のイオン全般</td><td>隔膜あり（陰極室／陽極室を分離）</td><td><b>水道水可</b>（むしろミネラルが必要）</td><td>白金コートチタン板等</td></tr>
+<tr><td><b>アルカリイオン整水器型</b></td><td>水道水中のミネラル分自体（＋機種により電解促進剤）</td><td>水中のイオン全般</td><td>隔膜あり（陰極室／陽極室を分離）</td><td><b>水道水可</b>（むしろミネラルが必要）</td><td>白金コートチタン板等</td></tr>
 <tr><td><b>中性塩電解／隔膜なし単室式</b></td><td>NaCl等の塩を添加して導電性を確保、または無添加で電極間反応</td><td>混合</td><td><b>なし、または簡易</b></td><td>水道水可の製品が多い</td><td>ステンレス・チタン・白金コート等、製品差が大きい</td></tr>
-</table>
-<p>一次資料による裏付け（米国エネルギー省DOE）：PEMでは「電解質は特殊な固体プラスチックで、H⁺だけを通す」、アルカリ式では「KOH/NaOHの液体アルカリ溶液と多孔質セパレータを使う」と対比されている［一次／公的］。<br><span class="src">出典：<a href="https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis">https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis</a></span></p>
-<p>PEMの反応：陽極 2H₂O → O₂＋4H⁺＋4e⁻／陰極 4H⁺＋4e⁻ → 2H₂。<b>H⁺だけが膜を通過し、ガスと液体は混ざらない</b>ことが全ての特性の出発点である。</p>
-
-<div class="tabs" role="tablist" aria-label="方式比較">
-<button class="tab" role="tab" aria-selected="true" data-panel="m-pem">PEM／SPE式</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="m-alkali">アルカリ式</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="m-seisui">整水器型</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="m-single">単室式（中性塩・隔膜なし）</button>
-</div>
-
-<div class="tabpanel active" id="m-pem" role="tabpanel">
-<h3>PEM／SPE式</h3>
-<ul>
-<li><b>純度・分離：</b>膜が気体を通しにくいため、陰極側H₂と陽極側O₂を<b>分離して取り出せる</b>。工業用では高純度H₂（99.9%以上、条件によりそれ以上）が得られる方式として知られる。ただし吸入器では「H₂だけをカニューレへ、O₂は別口から排気」という設計と「両方を混ぜて出す」設計の両方がありうるので、<b>PEM＝自動的に分離、ではない。製品の流路設計を確認する</b>こと。</li>
-<li><b>メンテナンス：</b>電解液交換は<b>不要</b>（最大の日常メリット）。代わりに、①純水・精製水の継続購入／供給、②膜・電極一体スタックの寿命（小型機器では数年単位が一般的で、交換は高額になりやすい）、③水道水誤使用や乾燥放置による膜劣化、④Ca/Mgによる膜のイオン交換サイト汚染（スケール）への注意が必要。クエン酸洗浄等のスケール対策をメーカー手順通りに行うことが前提になる。</li>
-<li><b>宣伝への注意：</b>「PEMだから副生成物ゼロ」は、膜にピンホール等の劣化が生じれば崩れる前提の話であり、膜の品質（汎用膜 vs 高品質膜）と寿命管理がセットである。膜メーカー系・OEM系資料の比較数値は販売資料として割り引いて読む必要がある［業者・利害関係］。<br><span class="src">出典：<a href="https://www.olansgz.com/ja/dupont-n117-pem-vs-generic-membranes-hydrogen-water-machines/">https://www.olansgz.com/ja/dupont-n117-pem-vs-generic-membranes-hydrogen-water-machines/</a></span></li>
-</ul>
-</div>
-
-<div class="tabpanel" id="m-alkali" role="tabpanel">
-<h3>アルカリ水電解式</h3>
-<ul>
-<li><b>純度・分離：</b>隔膜で分離するが、多孔質隔膜はPEM膜よりガス遮断性が低く、特に低負荷時にH₂のO₂側へのクロスオーバー（純度低下・安全上の問題）が工業分野でも知られた課題である。電解液が循環する構造では、ガスに<b>電解液ミスト（KOHエアロゾル）が同伴しうる</b>ため、気液分離・洗浄工程が必須になる。家庭用吸入にKOH循環式がほとんど使われない主因はここにある。</li>
-<li><b>メンテナンス：</b>KOHは消耗品ではないが、濃度管理・補充・漏洩対策・定期交換が必要で、<b>強アルカリ（劇物相当の腐食性）の取り扱い自体が家庭・サロンでは負担とリスク</b>になる。工業用では電極・隔膜が安く長寿命で、DOEの2022年ステータス値でもスタック寿命はアルカリ60,000時間 vs PEM 40,000時間、未設置システムコストはアルカリ約$500/kW vs PEM約$1,000/kWと、<b>大規模ではアルカリが安く長持ち</b>というのが公的データである（産業用スケールの数字であり、小型吸入器の価格にそのままは当てはまらない）［一次／公的データの二次集計］。<br><span class="src">出典：<a href="https://h2hub.reneenergy.com/blog/pem-vs-alkaline-electrolyzer">https://h2hub.reneenergy.com/blog/pem-vs-alkaline-electrolyzer</a></span></li>
-</ul>
-</div>
-
-<div class="tabpanel" id="m-seisui" role="tabpanel">
-<h3>アルカリイオン整水器型</h3>
-<ul>
-<li>家庭用電解水生成器の古典方式。水道水中のミネラル分自体を電解質とし、隔膜で陰極室／陽極室を分離する。水道水可（むしろミネラルが必要）。電極は白金コートチタン板等。</li>
-<li>塩素（Cl₂）／次亜塩素酸は、水道水中のCl⁻が陽極で酸化される条件で起こり、隔膜なし単室式・整水器型で最も起こりやすいと整理されている。</li>
-<li>構造が単純で安いが、電極へのスケール付着が早く、電極洗浄（逆電解洗浄等）やカートリッジ交換がランニングコストになる。</li>
-</ul>
-</div>
-
-<div class="tabpanel" id="m-single" role="tabpanel">
-<h3>中性塩電解／隔膜なし単室式（ブラウンガス／HHO型を含む）</h3>
-<ul>
-<li><b>純度・分離：</b>H₂とO₂が<b>最初から2:1で混合して出てくる</b>。分離は原理的に不可能であり、出力は「純水素」ではなく混合ガスである。この方式の製品を「水素○○mL/min」と表示する場合、その数字が混合ガス総量なのかH₂分なのかを必ず確認すべきである（5章参照）。</li>
-<li>構造が単純で安いが、電極へのスケール付着が早く、電極洗浄やカートリッジ交換がランニングコストになる。塩添加型は電解質の補充も必要。</li>
-<li><b>反例（単純化への注意）：</b>「膜なし＝必ず塩素・オゾンまみれ」とも言い切れない。Hatae &amp; Miwa 2021 は隔膜のない直流電解ボトル（大阪市の水道水）で遊離塩素は0.18→0.12 mg/Lへむしろ低下し、オゾンは検出限界（&lt;0.05 mg/L）未満だったと報告した（単一製品・条件での結果）［一次／査読］。</li>
-</ul>
-</div>
-
-<h3>7-2 副生成物リスクと防止設計</h3>
-<table>
+</table></div>
+<p class="small">裏付け（米国エネルギー省DOE）：PEMでは「電解質は特殊な固体プラスチックで、H⁺だけを通す」、アルカリ式では「KOH/NaOHの液体アルカリ溶液と多孔質セパレータを使う」と対比されています［一次／公的］。出典：<a href="https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis">US DOE, Hydrogen Production: Electrolysis</a>／PEMの反応：陽極 2H₂O → O₂＋4H⁺＋4e⁻／陰極 4H⁺＋4e⁻ → 2H₂。</p>
+<p class="small">注意：PEMでも吸入器の流路設計は製品ごとに異なり、「H₂だけをカニューレへ、O₂は別口から排気」の設計と「両方を混ぜて出す」設計の両方がありえます。<b>PEM＝自動的に分離、ではありません。製品の流路設計を確認してください</b>（自社HF2は分離型で水素のみ供給）。</p>
+</details>
+<details>
+<summary>詳しく読む：副生成物リスクと防止設計</summary>
+<div class="tscroll"><table>
 <tr><th>リスク</th><th>起こる条件</th><th>方式別の傾向</th><th>防止設計</th></tr>
-<tr><td><b>塩素（Cl₂）／次亜塩素酸</b></td><td>水道水中のCl⁻が陽極で酸化される</td><td>隔膜なし単室式・整水器型で最も起こりやすい。PEMでは陽極側で発生しても膜で陰極側（飲用・吸入側）への移行が遮断され、排気側へ回せる</td><td>PEM膜による分離＋陽極ガス排気、純水使用、塩素除去フィルター</td></tr>
+<tr><td><b>塩素（Cl₂）／次亜塩素酸</b></td><td>水道水中のCl⁻が陽極で酸化される</td><td>隔膜なし単室式・整水器型で最も起こりやすい。PEMでは陽極側で発生しても膜で陰極側への移行が遮断され、排気側へ回せる</td><td>PEM膜による分離＋陽極ガス排気、純水使用、塩素除去フィルター</td></tr>
 <tr><td><b>オゾン（O₃）</b></td><td>高電圧・特定電極材で陽極反応の副反応として発生</td><td>設計依存。膜なしでも良設計品では検出限界未満だった実測例がある</td><td>電極材・電圧管理、PEM分離、陽極側排気</td></tr>
 <tr><td><b>電解液ミスト</b></td><td>KOH/NaOH循環式でガスに同伴</td><td>アルカリ式固有。PEM・単室式（無添加）では発生しない</td><td>気液分離器、デミスタ、水洗。吸入用途では特に厳重に</td></tr>
 <tr><td><b>電極金属の溶出</b></td><td>電極が生成水・飲用水に直接触れる方式</td><td>単室式・整水器型で設計依存</td><td>コーティング電極、生成水と電極の分離（PEM）</td></tr>
-</table>
-<p><b>重要な反例（宣伝の単純化への注意）：</b>「膜なし＝必ず塩素・オゾンまみれ」とも言い切れない。Hatae &amp; Miwa 2021（<i>Medical Gas Research</i>）は、隔膜のない直流電解ボトルに大阪市の水道水を入れた実測で、遊離塩素は0.18→0.12 mg/Lへ<b>むしろ低下</b>し、オゾンは検出限界（&lt;0.05 mg/L）未満だったと報告した（単一製品・条件での結果）［一次／査読］。<br><span class="src">出典：<a href="https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.311496~electrolytic-hydrogen-generating-bottle-supplies-drinking">https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.311496~electrolytic-hydrogen-generating-bottle-supplies-drinking</a></span></p>
-<p>逆に、販売側の第三者テスト機関を自称する団体のレポートでは、無膜ボトルから塩素3-5 ppm・オゾン0.3 ppmを検出したという報告もあるが、これは査読論文ではなく、条件（NaCl添加水）も通常使用と異なる［業者寄り資料として扱う］。<b>結論：副生成物は「方式名」ではなく「その製品の実測データ」で判断すべきであり、メーカーに塩素・オゾンの第三者実測値を求めるのが正しい購買行動である。</b></p>
-
-<h3>7-3 安全性・小型化・価格帯の傾向</h3>
-<table>
+</table></div>
+<p>重要な反例：「膜なし＝必ず塩素・オゾンまみれ」とも言い切れません。Hatae &amp; Miwa 2021（Medical Gas Research）は、隔膜のない直流電解ボトルに大阪市の水道水を入れた実測で、遊離塩素は0.18→0.12 mg/Lへむしろ低下し、オゾンは検出限界（&lt;0.05 mg/L）未満だったと報告しました（単一製品・条件での結果）［一次／査読］。出典：<a href="https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.311496~electrolytic-hydrogen-generating-bottle-supplies-drinking">Hatae &amp; Miwa 2021</a></p>
+<p>逆に、販売側の第三者テスト機関を自称する団体のレポートでは無膜ボトルから塩素3-5 ppm・オゾン0.3 ppmを検出したという報告もありますが、査読論文ではなく条件（NaCl添加水）も通常使用と異なります［業者寄り資料］。<b>結論：副生成物は「方式名」ではなく「その製品の実測データ」で判断すべき</b>です。また「PEMだから副生成物ゼロ」も、膜にピンホール等の劣化が生じれば崩れる前提の話であり、膜の品質と寿命管理がセットです。</p>
+</details>
+<details>
+<summary>詳しく読む：メンテナンス・安全性・小型化・価格・用途</summary>
+<div class="tscroll"><table>
 <tr><th>軸</th><th>PEM/SPE</th><th>アルカリ式</th><th>整水器型／単室式</th></tr>
 <tr><td>化学的安全性</td><td>強アルカリなし。純水のみ</td><td><b>KOH漏洩・ミスト対策が必須</b></td><td>塩素等の副生成物対策が設計依存</td></tr>
 <tr><td>ガス安全</td><td>分離設計なら流路管理がしやすい。高電流密度で小型でも大流量が作れる反面、高濃度ガスの管理責任は残る</td><td>大型化しやすく家庭用には不向き</td><td>混合ガス（2:1）出力になりやすく、逆火対策が要る</td></tr>
 <tr><td>小型化</td><td><b>最も有利</b>（高電流密度・固体電解質・液体循環なし）。卓上〜ポータブル吸入器の主流になった理由</td><td>不利（液槽・循環系）</td><td>有利（最も単純）だが上記の代償あり</td></tr>
-<tr><td>価格帯傾向</td><td><b>高い</b>（膜＋貴金属触媒＋チタン）。小型吸入器でも高価格帯に寄る</td><td>本体（産業用）はkW単価で安いが、小型民生品はほぼ市場がない</td><td><b>安い</b>。低価格ボトル・生成器に多い</td></tr>
+<tr><td>価格帯傾向</td><td><b>高い</b>（膜＋貴金属触媒＋チタン）</td><td>本体（産業用）はkW単価で安いが、小型民生品はほぼ市場がない</td><td><b>安い</b>。低価格ボトル・生成器に多い</td></tr>
 <tr><td>純度</td><td>高い（分離設計時）</td><td>中〜高（負荷条件依存）</td><td>H₂単体としては得られない（混合ガス）</td></tr>
-</table>
-
-<h3>7-4 用途別適性</h3>
-<ul>
-<li><b>医療研究用：</b>濃度の正確さと再現性が最優先であり、方式よりも「予混合ボンベガス＋人工呼吸器／ブレンダー」か、医療管理下の専用発生装置が使われてきた（HYBRID II、COVID-19試験等）。民生用PEM吸入器がそのまま研究用になるわけではない。</li>
-<li><b>業務用（サロン・ジム・クリニックの自費サービス等）：</b>電解液管理がなく、純水補充と定期メンテで回せる<b>PEM式が運用上は最も現実的</b>。ただし導入台数分の換気・火気管理・消耗スタック交換費を見込むこと。効能効果の案内は薬機法の範囲内（10章参照）。</li>
-<li><b>家庭用：</b>小型PEM式か、低価格な単室式ボトル類が市場にある。前者は価格と純水の手間、後者は副生成物と混合ガスの確認が購入前のチェックポイントになる。KOH式は家庭用には適さない。</li>
+</table></div>
+<ul class="tight">
+<li><b>PEMのメンテナンス：</b>電解液交換は不要。代わりに純水・精製水の継続供給、膜・電極一体スタックの寿命（小型機器では数年単位が一般的で交換は高額になりやすい）、水道水誤使用や乾燥放置による膜劣化、スケール対策が前提です。</li>
+<li><b>アルカリ式のメンテナンス：</b>KOHの濃度管理・補充・漏洩対策・定期交換が必要。工業用ではDOE 2022年ステータス値でスタック寿命 アルカリ60,000時間 vs PEM 40,000時間、未設置システムコスト 約$500/kW vs 約$1,000/kWと、大規模ではアルカリが安く長持ちという公的データがあります（産業用スケールの数字で、小型吸入器の価格にそのままは当てはまりません）。出典：<a href="https://h2hub.reneenergy.com/blog/pem-vs-alkaline-electrolyzer">H2Hub（DOE技術目標の集計）</a></li>
+<li><b>医療研究用：</b>濃度の正確さと再現性が最優先で、「予混合ボンベガス＋人工呼吸器／ブレンダー」か医療管理下の専用発生装置が使われてきました。民生用PEM吸入器がそのまま研究用になるわけではありません。</li>
+<li><b>業務用（サロン・ジム・クリニックの自費サービス等）：</b>電解液管理がなく、純水補充と定期メンテで回せるPEM式が運用上は最も現実的。ただし換気・火気管理・消耗スタック交換費を見込むこと。効能効果の案内は薬機法の範囲内に限ります。</li>
+<li><b>家庭用：</b>小型PEM式か低価格な単室式ボトル類が市場にあります。KOH式は家庭用には適しません。</li>
 </ul>
+</details>
+</div>
 </section>
 
-<section id="competitors">
-<h2>8. 他社製品比較（メーカー公表値）</h2>
-<p>公式情報で存在と正式名称を確認できた他社製品 <b>10製品</b>（スイソニア／リタエアー／KENCOS4／ラ・サンテ／Suilive SS-180／シェルスラン・プロ・ユー／Suifeel／ルルドハイドロフィクス／HYBO／水活）を、自社ETERNA 2製品と並べた比較表です。発生量の表示は大きく4類型に分かれます：①純水素量のみ表示、②水素量と酸素量を分けて表示、③濃度（ppm／vol%）のみで流量を表示しない、④時間あたり総量やパルス時最大値など「/分」以外の物差し。また、メンテナンスは製品差が非常に大きく、本体価格だけで比べると維持費を見誤ります。</p>
-<div class="notice"><b>⚠ この比較表の前提（必ずお読みください）</b><br>
-・本表の数値は、<b>すべてメーカー／販売元が公式に公表した「メーカー公表値」であり、第三者機関による実測値ではありません</b>（一部製品が「第三者機関による測定」と主張する場合も、その主張自体がメーカー公表情報です）。<br>
-・<b>水素発生量の定義はメーカーごとに異なります。</b>「純水素だけの量」を示す製品と、「水素＋酸素の混合ガスの総量」を大きく表示する製品が混在するため、<b>数字の大小だけでの単純比較はできません</b>（詳細は本セクション「8-3 発生量の定義の違い」）。<br>
-・価格は調査時点の公式表示です。同一製品でも時期・販売店で価格が変わった例を実際に確認しています（リタエアー、Suilive）。契約前に必ず最新の公式表示で再確認してください。<br>
-・公式で確認できなかった項目は推測で埋めず、すべて <b>「公表なし」</b> と明記しています。<br>
-・<b>調査日：2026年12月9日（日本時間）／確認日：2026年12月9日</b>。調査方法：各メーカー公式サイト・公式販売ページ・メーカー公式プレスリリース・正規取次店ページの確認（Suifeel公式製品ページは実ブラウザでも確認＝verified live、その他はweb index経由の取得＝index）。</div>
-<h3>8-1 メイン比較表（自社ETERNA 2製品＋他社10製品）</h3>
-<table class="cmp">
+<!-- ================= 他社製品比較 ================= -->
+<section class="tabpanel bigpanel" id="bt-comp" role="tabpanel">
+<div class="band">
+<h2 class="sec">他社製品比較（メーカー公表値）</h2>
+<div class="notice" style="margin-top:10px"><b>⚠ この比較表の前提</b><br>
+・数値は<b>すべてメーカー／販売元が公式に公表した「メーカー公表値」であり、第三者機関による実測値ではありません</b>。<br>
+・<b>発生量の定義はメーカーごとに異なります。</b>純水素量の表示と混合ガス総量の表示が混在するため、<b>数字の大小だけでの単純比較はできません</b>。<br>
+・価格は調査時点（2026年12月9日確認）の公式表示で、同一製品でも時期・販売店で変わった例があります。契約前に最新の公式表示で再確認してください。公式で確認できなかった項目は「公表なし」と明記しています。</div>
+<div class="card" style="border-left:6px solid var(--teal)">
+<h4>自社製品の前提（ETERNA）</h4>
+<p><b>Hydro Force II（HF2）とHF1000は、いずれも発生方式が「PEM式」です。</b>HF2は水素と酸素を分離し、<b>水素のみを供給する分離型</b>です（発生量300cc/分、純度99.995%）。HF1000はノーズ分離チューブで水素1000／酸素500を分離出力します（単位は公表資料で要確認）。下のグラフと表の自社行はこの前提で記載しています。</p>
+</div>
+
+<h3 class="sub">発生量の見え方 ― 定義で色分けした横棒グラフ</h3>
+<div class="barchart">
+<div class="legend">
+<span><i style="background:var(--teal)"></i>純水素量</span>
+<span><i style="background:#9fc6cc"></i>酸素分（混合ガス総量の内訳）</span>
+<span><i style="background:#8aa5ab"></i>定義が公表されていない流量</span>
+<span><i style="background:repeating-linear-gradient(45deg,#c9d6d8,#c9d6d8 3px,#dde7e8 3px,#dde7e8 6px)"></i>パルス最大値（連続値ではない）</span>
+</div>
+<div class="barrow"><div class="blabel">Suifeel<span>混合ガス総量で表示</span></div><div class="btrack"><div class="bfill" style="width:83.3%;padding:0"><div class="bfill h2" style="width:66.7%"></div><div class="bfill o2" style="width:33.3%"></div></div><span class="bval">総量3,000（水素2,000＋酸素1,000）</span></div></div>
+<div class="barrow"><div class="blabel">HYBO<span>定義は公表なし</span></div><div class="btrack"><div class="bfill" style="width:100%;padding:0"><div class="bfill unk" style="width:33.3%"></div><div class="bfill pulse" style="width:66.7%"></div></div><span class="bval">通常1,200／パルス最大3,600</span></div></div>
+<div class="barrow"><div class="blabel">ETERNA HF1000<span>自社・分離出力（単位は要確認）</span></div><div class="btrack"><div class="bfill pure" style="width:27.8%"></div><span class="bval">水素1,000（酸素500は別出力）</span></div></div>
+<div class="barrow"><div class="blabel">ラ・サンテ<span>純水素と明記</span></div><div class="btrack"><div class="bfill pure" style="width:22.2%"></div><span class="bval">800</span></div></div>
+<div class="barrow"><div class="blabel">ETERNA HF2<span>自社・PEM式／水素のみ</span></div><div class="btrack"><div class="bfill pure" style="width:8.3%"></div><span class="bval">300</span></div></div>
+<div class="barrow"><div class="blabel">シェルスラン・プロ・ユー<span>純水素量</span></div><div class="btrack"><div class="bfill pure" style="width:8.3%"></div><span class="bval">300 ±5%</span></div></div>
+<div class="barrow"><div class="blabel">Suilive SS-180<span>水素と酸素を分けて表示</span></div><div class="btrack"><div class="bfill" style="width:7.5%;padding:0"><div class="bfill h2" style="width:66.7%"></div><div class="bfill o2" style="width:33.3%"></div></div><span class="bval">水素180＋酸素90</span></div></div>
+<div class="barrow"><div class="blabel">リタエアー<span>純水素量</span></div><div class="btrack"><div class="bfill pure" style="width:2.8%"></div><span class="bval">100</span></div></div>
+<div class="barrow"><div class="blabel">ルルドハイドロフィクス<span>カニューラ先端の測定値と明示</span></div><div class="btrack"><div class="bfill pure" style="width:1.3%"></div><span class="bval">48</span></div></div>
+<div class="barrow"><div class="blabel">KENCOS4<span>携帯型・最大値</span></div><div class="btrack"><div class="bfill pure" style="width:0.6%"></div><span class="bval">最大8</span></div></div>
+<div class="barrow nobar"><div class="blabel">スイソニア FRJ-003<span>バーにできません</span></div><div class="btrack">流量の公表なし ― 濃度表示のみ（3,000〜10,000ppm＝0.3〜1.0%。別箇所では2.4vol%とも記載があり食い違い）</div></div>
+<div class="barrow nobar"><div class="blabel">水活<span>バーにできません</span></div><div class="btrack">「/分」表示ではない ― 1袋で約30分間に2,500〜2,800mL（時間あたり総量。/分への換算はメーカーもしていない）</div></div>
+<p class="small"><b>⚠ このグラフは「単純比較できる」という意味ではありません。</b>純水素量・混合ガス総量・濃度のみ表示・時間あたり総量・パルス最大値など、物差し自体が製品ごとに異なります。バーの長さの大小で優劣は判断できません。定義の違いの具体例は下の「詳しく読む」にあります。数値はすべてメーカー公表値（2026年12月9日確認）です。</p>
+</div>
+
+<h3 class="sub">メイン比較表（自社ETERNA 2製品＋他社10製品）</h3>
+<p class="small">横にスクロールできます。製品名の列は固定表示です。</p>
+<div class="tscroll"><table class="cmp">
 <tr><th>製品名／メーカー・販売会社（製造国：公式確認分のみ）</th><th>発生方式（公式明記のみ）</th><th>水素発生量とその定義</th><th>純度・濃度（公表値）</th><th>酸素混合</th><th>本体価格（税込）／レンタル</th><th>サイズ・重量</th><th>使う水</th><th>想定用途</th></tr>
-<tr><td>【自社】<b>ETERNA Hydro Force II（HF2）</b>／ETERNA（自社）。機能：水素吸入・水素水・水素風呂の3機能。医療機器ではない</td><td>依頼者提供情報に記載なし</td><td>300cc/分</td><td>99.995%</td><td>依頼者提供情報に記載なし</td><td>660,000円／レンタル：お試しレンタル 月額33,000円</td><td>W290×D240×H300mm・5kg</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td></tr>
-<tr><td>【自社】<b>ETERNA HF1000</b>／ETERNA（自社）</td><td>依頼者提供情報に記載なし</td><td>ノーズ分離チューブで片方から水素1000、もう片方から酸素500（<b>単位は公表資料で要確認</b>。数字のみ依頼者提供）</td><td>公表なし（依頼者提供情報に記載なし）</td><td>分離型（ノーズ分離チューブ）</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td></tr>
+<tr><td>【自社】<b>ETERNA Hydro Force II（HF2）</b>／ETERNA（自社）。機能：水素吸入・水素水・水素風呂の3機能。医療機器ではない</td><td><b>PEM式</b></td><td>300cc/分</td><td>99.995%</td><td><b>分離型（水素のみ供給）</b></td><td>660,000円／レンタル：お試しレンタル 月額33,000円</td><td>W290×D240×H300mm・5kg</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td></tr>
+<tr><td>【自社】<b>ETERNA HF1000</b>／ETERNA（自社）</td><td><b>PEM式</b></td><td>ノーズ分離チューブで片方から水素1000、もう片方から酸素500（<b>単位は公表資料で要確認</b>。数字のみ依頼者提供）</td><td>公表なし（依頼者提供情報に記載なし）</td><td>分離型（ノーズ分離チューブ）</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td><td>依頼者提供情報に記載なし</td></tr>
 <tr><td>1. <b>Suisonia（スイソニア）FRJ-003</b>／製造販売：Suisonia株式会社（福岡県北九州市）。販売・導入支援：プロラボ ソリューション／エステプロ・ラボ系。製造国：日本（国内工場・完全国内生産と公表）</td><td><b>過熱蒸気還元法</b>（電気分解ではない。水蒸気を700〜750℃の特殊還元剤／カートリッジに接触）</td><td><b>mL/minでの流量は公表なし</b>。表示は濃度のみ（次欄）。蒸気混合ガスとして発生</td><td>濃度 <b>3,000〜10,000ppm（＝0.3〜1.0%）</b>。別箇所では混合ガス中 <b>2.4vol%</b> とも記載があり<b>公表間に食い違い</b>あり（要メーカー確認）</td><td><b>混合型</b>（水素＋酸素＋水蒸気の混合ガス）</td><td>本体価格：<b>公表なし</b>（導入店向けページに価格表示なし）。レンタル月額：公表なし。※別モデル「suisonia HOME」はメーカーPRで1,210,000円（2021年）</td><td>W300×D310×H510mm／約19kg（HOMEは別仕様：W233×D318×H461mm・9.3kg）</td><td><b>食い違いあり</b>：販売店ページ＝ミネラルウォーター継ぎ足し／PMDA添付文書＝精製水・水道水不可（第3章参照）</td><td>業務用（クリニック、エステ、美容室、フィットネスクラブ等）</td></tr>
 <tr><td>2. <b>水素ガス生成器 Lita Air（リタエアー）</b>／製造・販売統括：リタハートインターナショナル株式会社。販売元表記は取次店ページで「株式会社コスカット（旧WCJ）」ともあり<b>表記が複数</b>。製造国：公表なし</td><td><b>PEM式電解法</b>（プロトン交換膜式）</td><td><b>100mL/分</b>。純水素量としての表示（混合ガス総量表示ではない）</td><td>純度 <b>99.99%</b>／吸入ガス中の水素濃度 <b>約3%（±0.5%）</b>（純度と濃度は別物。第4章）</td><td>分離型（水素のみ生成。酸素は混合しない方式として公表）</td><td>定価 <b>440,000円</b>／最低販売価格 <b>343,200円</b>。レンタル：申込金27,500円＋<b>月額7,700円</b>、最低契約3ヶ月。※メーカーPR（2025年11月）では月額5,500円と記載があり<b>価格改定の可能性</b>（要確認）</td><td>φ179×H272mm（取次店）／約2.7kg ※別取次店ページでは横幅185mm・高さ280mmと表記差あり</td><td><b>リタエアー専用精製水のみ</b>（水道水・蒸留水・市販精製水は不可）</td><td>家庭用（医療機関への導入実績の公表あり）</td></tr>
 <tr><td>3. <b>KENCOS4（ケンコスフォー）</b>／製造・販売：株式会社アクアバンク（大阪市）。製造国：日本（販売店表示）</td><td><b>電気分解式</b>（専用電解液を電気分解。PEM／アルカリ等の種別は公表なし）</td><td><b>最大8mL/分</b>（純水素ガス量。電流値1A時）。携帯型のため据置型と桁が異なる</td><td>純度・濃度：<b>公表なし</b></td><td>公表なし（水素モード／フレーバーモード切替）</td><td>メーカー希望小売価格 <b>43,450円</b>。レンタル：公表なし</td><td>W55×H132×D24mm（ヒンジ部含む幅65mm）／128g（電解液・カートリッジ除く）</td><td>水ではなく<b>専用電解液</b>（クエン酸ナトリウム水溶液）</td><td>携帯型（個人用・外出先）</td></tr>
@@ -487,13 +750,11 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 <tr><td>8. <b>LOURDES HYDROFIX（ルルドハイドロフィクス）通常モデル・コンプリートセット</b>／製造発売元：エイチツーファクトリー株式会社（H2FACTORY）。製造国：<b>日本</b>（部品・組立・検査とも日本と公表）</td><td><b>分離槽電気分解方式</b>（Separate Chamber Electrolysis。電解槽と水素発生槽を物理的に分離。繊維含有高分子膜を使用。PEM式と自称はしていない）</td><td><b>48mL/分</b>。メーカーいわく計算上の理論値ではなく<b>カニューラ先端での供給量の測定値</b>と公表（測定主体はメーカー公表の範囲）</td><td>純度 <b>99.99%</b>（水素ガス）。水素水の溶存濃度は1.52ppm以上（別指標）</td><td>分離生成（水素ガスのみをカニューラ供給する方式として公表）</td><td><b>308,000円</b>（吸入セット／コンプリートセット）。レンタル：公表なし</td><td>W276×H289×D147mm／1.75kg（本体0.85kg＋ピッチャー0.9kg）</td><td><b>水道水使用可</b>（電極交換不要の構造と公表）</td><td>家庭用（水素水生成＋水素ガス吸入。水素水が主機能の一つ）</td></tr>
 <tr><td>9. <b>HYBO（ハイボ）</b>／製造・発売元：L・Kメディカル株式会社（HYBO明治水素ラボ）。販売：HYDROLOGY株式会社。製造国：公表なし</td><td><b>公表なし</b>（メーカーPRに発生方式の記載なし）</td><td>流量 <b>通常1,200mL/分／パルス最大3,600mL/分</b>。ただし<b>純水素量か混合総量かの定義はPRに明示なし</b>。パルス最大値は呼吸検知時に出力する仕様値で<b>連続値ではない</b>（PR自身が注記）</td><td>純度 <b>99.99%以上</b></td><td><b>公表なし</b></td><td><b>1,540,000円</b>（公式オンラインストア／店頭）。レンタル：公表なし。保証1年</td><td>W185×D218×H309mm／約4.5kg</td><td><b>公表なし</b></td><td>自宅＋施設両用（サロン、ジム、クリニック、介護施設等）</td></tr>
 <tr><td>10. <b>水活（Suikatsu）</b>／株式会社環境技研（東京都新宿区）。製造国：公表なし</td><td><b>化学反応式</b>（電気分解ではない。アルミニウム主原料の水素発生材「水活POWER」と水の反応。電源不要）</td><td><b>1袋で約30分間に2,500〜2,800mL</b>（<b>「/分」表示ではない</b>。単純に30で割ると約83〜93mL/分相当だが、メーカーはその表示をしていないため換算値は参考にも使わないこと）</td><td>純度 <b>99%以上</b></td><td>公表なし（化学反応による水素生成）</td><td>本体 <b>29,700円</b>。消耗品：水活POWER <b>330円/袋（1回分）</b>。レンタル：公表なし</td><td>Φ68×H235mm／本体容量350mL（重量はメーカーPRに公表なし）</td><td><b>水道水</b>（発生材と組み合わせて使用）</td><td>携帯型（自宅、オフィス、旅行先、ジム・サロン等）</td></tr>
-</table>
-<ul>
-<li>出典：いずれも <b>「メーカー公表値（依頼者提供）」</b>。本調査では検証対象外としてそのまま記載した。</li>
-<li>HF1000の「1000／500」の単位（mL/min＝cc/minなのか等）は、依頼者提供情報だけでは確定できないため、比較表の外部資料で補わないこと。なお、他社（Suifeel）公式サイトの比較表には「ハイドロフォース1000 HGL-1000、水素1,000mL/min、1,727,000円」という記載が見られたが、<b>これは競合他社による記載であり、ETERNA公式公表値として採用していない</b>（型番・価格の同一性も未確認）。</li>
-</ul>
-<h3>8-2 メンテナンス詳細比較表</h3>
-<table class="cmp">
+</table></div>
+
+<h3 class="sub">メンテナンス詳細比較表</h3>
+<p class="small">本体価格だけで比べると維持費を見誤ります。使う水・交換部品・費用まで含めて確認してください。</p>
+<div class="tscroll"><table class="cmp">
 <tr><th>製品</th><th>使う水と交換サイクル</th><th>フィルター／カートリッジ／電極・膜の交換</th><th>日常のお手入れ（公式公表分）</th><th>定期メンテナンス／保証</th></tr>
 <tr><td>1. Suisonia FRJ-003</td><td>【販売店】ミネラルウォーターをタンクへ継ぎ足し。【PMDA文書】精製水約800mL、水道水・海洋深層水不可。<b>両公表が矛盾するため購入前にメーカーへ要確認</b></td><td>ヒーターカートリッジ：<b>300時間目安</b>で交換表示。1セット2本 <b>13,600円（税別）</b>。ヒーター本体：約2,500時間（PMDA文書）</td><td>【PMDA】本体の傷・破損の目視点検。汚れは中性洗剤を軽く含ませた布で拭き、乾いた布で仕上げ（ベンジン・シンナー不可）</td><td>本体耐用期間5年（PMDA文書、自己認証）。保証1年（販売店ページ）</td></tr>
 <tr><td>2. Lita Air</td><td>専用精製水のみ。<b>週1回を目安に自動洗浄し、新しい専用精製水へ交換</b>。長期不使用後は再開前に入替。開封後1ヶ月目安。500mL×2本で約1ヶ月（1日2〜3時間使用時）</td><td>専用精製水：6本 <b>880円</b>／24本 <b>3,300円</b>（いずれも税込）＋送料700円。本体の生成モジュール／電解槽の交換頻度・費用：<b>公式公表なし</b>（第三者レビューが「約3,000時間目安」と書くが公式確認ではないため採用しない）</td><td>自動洗浄機能（週1回）＋内蔵LEDによる水の除菌（主電源ON時）。電気代目安：1日1時間で月約97円（取次店公表）</td><td>レンタル中の自然故障は無償交換（取次店公表）。購入品の保証条件の詳細は公表なし</td></tr>
@@ -505,44 +766,54 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 <tr><td>8. Lourdes Hydrofix</td><td>水道水使用可</td><td><b>電極交換不要</b>（公式）。カートリッジ：<b>4,378円（税込）</b>、浄水フィルター：<b>3,960円（税込）</b>（いずれも公式ストア価格。交換頻度は公式商品ページに明記なし＝公表なし）</td><td>水素発生槽（ピッチャー）だけを丸洗いできる分離構造。日常手順の詳細は公式商品ページに公表なし</td><td>定期メンテナンス：<b>2〜3年に1度</b>必要（初回は使用開始2年後に必ず実施を案内）。費用は公表なし（保証期間中でも送料・料金は有料）。点検・クリーニングも有料（金額公表なし）。保証5年（日本国内使用時。海外使用は1年）</td></tr>
 <tr><td>9. HYBO</td><td><b>公表なし</b></td><td>フィルター：<b>約6ヶ月</b>が交換目安（費用公表なし）。カニューレ：衛生のため定期交換（時期・費用の明記なし）</td><td><b>公表なし</b></td><td>保証：購入日から1年間</td></tr>
 <tr><td>10. 水活</td><td>水道水（発生材と反応させる）</td><td>フィルター／電極／膜：なし（化学反応式・電源不要のため該当部品なし）。消耗品は発生材のみ：水活POWER <b>330円/袋</b>、1袋1回（約30分）使い切り</td><td><b>水洗いのみ</b>で完了（メーカーPR）</td><td>保証・定期メンテナンス：公表なし</td></tr>
-</table>
-<h3>8-3 発生量の定義の違い ― 単純比較ができない具体例</h3>
+</table></div>
+
+<details>
+<summary>詳しく読む：発生量の定義の違い ― 単純比較ができない具体例（6つ）</summary>
 <ol>
-<li><b>「総量」と「純水素量」の混同（最重要）</b>
-<ul>
-<li>Suifeelの見出しは「毎分3,000mL」だが内訳は水素2,000＋酸素1,000の<b>混合ガス総量</b>。純水素量で比べるなら2,000が物差し。</li>
-<li>Suilive SS-180は水素180＋酸素90を別表示。仮に合算した270を「発生量」として他社の純水素300（シェルスラン、HF2）と比べると、水素量の実態（180 vs 300）と逆の印象を与える。</li>
-<li>自社HF1000も「水素1000／酸素500」と分離表示が前提の製品であり、合算した1,500を他社比較に使うべきではない（単位確認も必要）。</li>
-</ul></li>
-<li><b>濃度表示だけで流量がない製品</b>：スイソニアは ppm／vol%（濃度）のみで mL/min がない。濃度0.3〜1.0%の蒸気混合ガスと、純度99.995%の水素ガス300mL/minは、そもそも「濃度」「純度」「流量」という別々の軸であり、数値の大小を並べても優劣にならない。さらにスイソニア自身の公表内でも 2.4vol% と 0.3〜1.0%（3,000〜10,000ppm）という異なる記載がある。</li>
-<li><b>「純度」と「吸入濃度」は別物</b>：リタエアーは生成ガスの純度99.99%と、吸入時の水素濃度約3%を併記している。純度99.99%の製品同士でも、実際に吸うガス中の水素割合（濃度）や流量が違えば取り込み条件は異なる。逆にSuifeelの66%は「機器出口の混合ガス中の水素割合」であって純度表示ではない。</li>
-<li><b>時間単位が違う製品</b>：水活の「2,500〜2,800mL」は30分あたりの総量であり、/分の数字ではない。見出しの数字だけ抜き出すと2,500＞300のように誤読される。</li>
-<li><b>最大値・特殊モードの数字</b>：HYBOの3,600mL/minはパルスモード（呼吸検知時）の最大仕様値で、連続出力の通常モードは1,200mL/min。KENCOSの8mL/minも「最大」値。据置型の連続値と同列に並べないこと。</li>
-<li><b>測定点が違う製品</b>：ルルドハイドロフィクスは「カニューラ先端での供給量48mL/min（理論値ではない）」と測定点を明示する一方、多くの製品は発生部での生成量なのか出口での量なのかを明示していない。同じ48でも、測定点の明示自体が情報の性質を変える。</li>
+<li><b>「総量」と「純水素量」の混同（最重要）</b>：Suifeelの見出しは「毎分3,000mL」ですが内訳は水素2,000＋酸素1,000の混合ガス総量です。Suiliveは水素180＋酸素90の別表示で、合算270を純水素300（シェルスラン、HF2）と比べると実態（180 vs 300）と逆の印象を与えます。自社HF1000も合算1,500を比較に使うべきではありません。</li>
+<li><b>濃度表示だけで流量がない製品</b>：スイソニアはppm／vol%（濃度）のみでmL/minがありません。「濃度」「純度」「流量」は別々の軸で、数値の大小を並べても優劣になりません。</li>
+<li><b>「純度」と「吸入濃度」は別物</b>：リタエアーは生成ガスの純度99.99%と吸入時の水素濃度約3%を併記しています。Suifeelの66%は「機器出口の混合ガス中の水素割合」であって純度表示ではありません。</li>
+<li><b>時間単位が違う製品</b>：水活の「2,500〜2,800mL」は30分あたりの総量で、/分の数字ではありません。</li>
+<li><b>最大値・特殊モードの数字</b>：HYBOの3,600mL/minはパルスモード（呼吸検知時）の最大仕様値で、連続出力の通常モードは1,200mL/min。KENCOSの8mL/minも「最大」値です。</li>
+<li><b>測定点が違う製品</b>：ルルドハイドロフィクスは「カニューラ先端での供給量48mL/min（理論値ではない）」と測定点を明示する一方、多くの製品は発生部での生成量なのか出口での量なのかを明示していません。</li>
 </ol>
-<h3>8-4 営業現場で他社比較を出すときの注意点</h3>
-<ul>
-<li><b>薬機法（医薬品医療機器等法）</b>：医療機器として承認・認証・届出されていない製品について、疾病の治療・予防等の効能効果を標榜しない。「疲労回復」「免疫力アップ」等の表現も、未承認機器では効能効果と受け取られるおそれがある。自社HF2が「医療機器ではない」ことを比較表に明記し、他社製品についても医療機器かどうかを正確に区別する（スイソニアのネブライザ登録のように、登録の範囲を超えた効能を示唆しない）。</li>
-<li><b>景品表示法・優良誤認</b>：発生量を比較する際は、純水素量か混合総量かを必ず併記し、自社に有利な定義だけを抜き出さない（例：自社は純水素、他社は総量、といった物差しのすり替えは優良誤認のリスク）。「業界最高」「No.1」等の表示は、調査時点・対象・定義を明示できなければ使わない。</li>
-<li><b>景品表示法・有利誤認／価格表示</b>：価格は税込・税別、定価か最低販売価格か、レンタルは申込金の有無まで揃えて記載する。リタエアー（定価440,000円 vs 最低販売価格343,200円、レンタル月額の時期差）やSuilive（時期による価格差）のように、同一製品でも複数の公式価格が存在する場合は、出典と時点を併記する。</li>
-<li><b>競合製品の誹謗にならない表現</b>：他社製品について「爆発の危険がある」「不純物が出る」等の否定的表現は、公式根拠なしに使わない（スイソニア販売ページが電気分解法一般へのリスクに言及しているような、他方式への批判的表現をそのまま転用しない）。比較は「公表値の違い」という事実の提示に留め、「劣っている」「危険」等の評価語は避ける。</li>
-<li><b>出典の明示</b>：「メーカー公表値（○年○月○日確認、出典URL）」を表の注記に必ず付け、第三者レビュー由来の数字（例：シェルスランの電解槽交換費用）は公式公表値と混ぜない。公表がない項目は「公表なし」と書くこと自体が、誇張でないことの証拠になる。</li>
-<li><b>比較表の更新管理</b>：価格・仕様は変更されるため、比較表に確認日を入れ、古い表を使い回さない。相手先から根拠を求められたら出典URLを提示できる状態で営業する。</li>
+</details>
+<details>
+<summary>詳しく読む：製品ごとの補足メモ</summary>
+<ul class="tight">
+<li><b>Suisonia</b>：メーカーPR（2021年）で医療機器製造販売業許可・製造業登録（2019年）を公表し、PMDA添付文書では一般的名称は「加熱式ネブライザ」（一般医療機器）、使用目的は「加温・加湿したエアロゾルミストの発生」とされています。薬機法上の位置づけは他の「医療機器ではない」吸入器と異なりますが、<b>その登録が水素の効能効果の承認を意味するわけではありません</b>。FRJ-003の本体価格は公式・取次店ページの確認範囲では確認できませんでした。</li>
+<li><b>Lita Air</b>：メーカー名の表記揺れに注意。正規取次店により販売元「株式会社コスカット（旧：株式会社WCJ）」、製造元「リタハートインターナショナル株式会社」と異なります。営業資料では注記するのが安全です。</li>
+<li><b>ラ・サンテ</b>：公式に確認できるのは世代史（純水素量の変遷）と店舗向け無料設置モデルだけであり、個人向けの価格・寸法・方式・使う水は公式ページで確認できませんでした。</li>
+<li><b>Suifeel</b>：中国NMPAでクラスIII医療機器登録があることはメーカーも公表しますが、同時に「日本国内での医療機器承認を意味しない」「日本では健康機器」と明記しています。海外登録を国内承認のように見せないこと。</li>
 </ul>
-<h3>8-5 確認できなかった事項（他社比較）</h3>
-<ul>
-<li><b>Suisonia FRJ-003の本体価格・レンタル月額</b>：メーカー公式ストア／取次店ページの確認範囲では価格表示なし（第三者の中古・まとめ情報にある約180万〜203万円という数字は公式確認ではないため不採用）。「suisonia HOME」の1,210,000円は別モデルの2021年PR価格。</li>
-<li><b>Suisoniaの使う水</b>：販売店ページ（ミネラルウォーター）とPMDA添付文書（精製水、水道水不可）で公表が食い違う。どちらが現行FRJ-003の正しい指定かはメーカー確認が必要。</li>
-<li><b>ラ・サンテの価格・サイズ・重量・発生方式（PEM等）・使う水・個人向けレンタル条件</b>：海生永業公式ページ（製品史／店舗向けレンタル）の確認範囲では公表なし。</li>
-<li><b>HYBOの発生方式・使う水・流量の定義（純水素か混合か）・フィルター交換費用</b>：メーカーPRの確認範囲では公表なし。</li>
-<li><b>Lita Airの生成モジュール交換頻度・費用、製造国</b>：公式・正規取次店ページの確認範囲では公表なし。</li>
-<li><b>Suilive SS-180の純度・濃度、フィルター／電解槽交換条件</b>：公式製品ページの確認範囲では公表なし。</li>
-<li><b>ETERNA HF1000の単位・価格・仕様詳細</b>：依頼者提供は数字のみ。競合他社サイトの類似名称の記載は根拠として使っていない。</li>
-<li>各製品の<b>実測値</b>：本調査は公表値の調査であり、実測による検証は行っていない。</li>
+</details>
+<details>
+<summary>詳しく読む：営業現場で他社比較を出すときの注意点</summary>
+<ul class="tight">
+<li><b>薬機法</b>：承認・認証・届出されていない製品について、疾病の治療・予防等の効能効果を標榜しないこと。「疲労回復」「免疫力アップ」等も未承認機器では効能効果と受け取られるおそれがあります。自社HF2が「医療機器ではない」ことを比較表に明記し、他社製品の医療機器該当性も正確に区別すること。</li>
+<li><b>景品表示法・優良誤認</b>：発生量を比較する際は純水素量か混合総量かを必ず併記し、自社に有利な定義だけを抜き出さないこと。「業界最高」「No.1」等は、調査時点・対象・定義を明示できなければ使わないこと。</li>
+<li><b>景品表示法・有利誤認／価格表示</b>：価格は税込・税別、定価か最低販売価格か、レンタルの申込金の有無まで揃えて記載すること。同一製品でも複数の公式価格が存在する場合は出典と時点を併記すること。</li>
+<li><b>競合製品の誹謗にならない表現</b>：他社製品について「爆発の危険がある」「不純物が出る」等の否定的表現は公式根拠なしに使わないこと。比較は「公表値の違い」という事実の提示に留め、評価語は避けること。</li>
+<li><b>出典の明示</b>：「メーカー公表値（確認日、出典URL）」を表の注記に必ず付け、第三者レビュー由来の数字は公式公表値と混ぜないこと。「公表なし」と書くこと自体が誇張でないことの証拠になります。</li>
+<li><b>比較表の更新管理</b>：価格・仕様は変更されるため確認日を入れ、古い表を使い回さないこと。</li>
 </ul>
-<h3>8-6 製品別出典（他社比較）</h3>
-<p class="small">出典・確認日はいずれも2026年12月9日。</p>
-<table class="cmp">
+</details>
+<details>
+<summary>詳しく読む：確認できなかった事項（他社比較）</summary>
+<ul class="tight">
+<li>Suisonia FRJ-003の本体価格・レンタル月額（公式確認範囲では価格表示なし。第三者の中古・まとめ情報の数字は公式確認ではないため不採用）。「suisonia HOME」の1,210,000円は別モデルの2021年PR価格。</li>
+<li>Suisoniaの使う水：販売店ページ（ミネラルウォーター）とPMDA添付文書（精製水、水道水不可）で公表が食い違う。メーカー確認が必要。</li>
+<li>ラ・サンテの価格・サイズ・重量・発生方式（PEM等）・使う水・個人向けレンタル条件：公式ページの確認範囲では公表なし。</li>
+<li>HYBOの発生方式・使う水・流量の定義（純水素か混合か）・フィルター交換費用：メーカーPRの確認範囲では公表なし。</li>
+<li>Lita Airの生成モジュール交換頻度・費用、製造国：公式・正規取次店ページの確認範囲では公表なし。</li>
+<li>Suilive SS-180の純度・濃度、フィルター／電解槽交換条件：公式製品ページの確認範囲では公表なし。</li>
+<li>ETERNA HF1000の単位・価格・仕様詳細：依頼者提供は数字のみ。競合他社サイトの類似名称の記載は根拠として使っていない。</li>
+<li>各製品の実測値：本調査は公表値の調査であり、実測による検証は行っていない。</li>
+</ul>
+</details>
+<h3 class="sub">製品別出典（他社比較）</h3>
+<div class="tscroll"><table class="cmp">
 <tr><th>製品</th><th>出典URL</th><th>種別</th></tr>
 <tr><td>Suifeel</td><td><a href="https://suifeel.jp/product.php">https://suifeel.jp/product.php</a></td><td>公式サイト（<b>verified live</b>：実ブラウザで流量・価格・メンテナンス表示を確認）</td></tr>
 <tr><td>Lita Air（価格・仕様）</td><td><a href="https://www.bagushair.co.jp/lita-air/product/lita-air.html">https://www.bagushair.co.jp/lita-air/product/lita-air.html</a></td><td>正規取次店（index）</td></tr>
@@ -565,62 +836,125 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 <tr><td>HYBO（フィルター目安・転載）</td><td><a href="https://toyokeizai.net/ud/pressrelease/6afabfd3126217591c0000be">https://toyokeizai.net/ud/pressrelease/6afabfd3126217591c0000be</a></td><td>PR転載（index）</td></tr>
 <tr><td>水活</td><td><a href="https://prtimes.jp/main/html/rd/p/000000001.000156829.html">https://prtimes.jp/main/html/rd/p/000000001.000156829.html</a></td><td>メーカー公式PR（index）</td></tr>
 <tr><td>自社製品 HF2／HF1000</td><td>メーカー公表値（依頼者提供）</td><td>依頼者提供情報（本調査では未検証）</td></tr>
-</table>
-<p class="small">※上記以外の第三者レビューサイト（h2info.jp、suiso-spirit.jp等）は、公式公表値の裏付け確認の参考に閲覧したが、その数字は公式公表値として表に採用していない（本文中でその旨を明記した箇所を除く）。</p>
+</table></div>
+</div>
 </section>
 
-<section id="talk">
-<h2>9. 営業トークで使える正確なまとめ</h2>
-<ul>
-<li>「水素吸入の研究は2007年の動物研究から始まり、ヒトでは<b>1〜4%程度の低濃度</b>で、心停止後の患者さんなどを対象に病院で研究が進められてきました」</li>
-<li>「血中の水素濃度は、吸入を始めて<b>約20分で一定の水準に達し</b>、止めると数分〜十数分で下がることが実測されています。だから研究では『濃度と時間』をセットで設計します」（Ono 2012）</li>
-<li>「当社の発生量は○○mL/minです。これは<b>装置出口での発生量</b>で、鼻カニューレでは呼吸に合わせて空気と混ざるため、実際に吸う濃度は呼吸の仕方で変わります。数字の定義は正直にお伝えします」</li>
-<li>「高濃度の水素と酸素の混合ガスを使った研究も海外にはありますが、<b>病院の管理下の研究</b>であり、濃度が高いほど良いと証明されたわけではありません」</li>
-<li>「水素は空気中で<b>4%以上になると燃焼範囲</b>に入るガスです。当機は（※製品の実態に合わせて）濃度管理／逆火防止／自動停止などの安全設計を採用しています。ご使用時は換気と火気厳禁をお願いします」</li>
-<li>「PEM（固体高分子膜）方式なので、<b>水酸化カリウムのような電解液は使いません。純水だけで、水素と酸素を膜で分けて発生させます</b>。電解液の交換や漏れの心配がないのが特長です」</li>
-<li>「効果の感じ方には個人差があり、<b>最適な濃度や時間は研究でもまだ確立していません</b>。まずは研究で使われてきた範囲の、無理のない使い方をご提案します」</li>
-<li>「本機は医療機器ではありません。<b>病気の治療や予防を目的とした製品ではありません</b>が、毎日のリフレッシュや休息時間のお供としてご提案しています」</li>
+<!-- ================= 社内展開キット ================= -->
+<section class="tabpanel bigpanel" id="bt-kit" role="tabpanel">
+<div class="band">
+<h2 class="sec">社内展開キット</h2>
+<h3 class="sub">30秒要約</h3>
+<div class="card" style="border-left:6px solid var(--teal)">
+<p>水素吸入の「量」は、装置の発生量（mL/min）ではなく、実際に吸う濃度 FiH₂（%）と時間で考えます。血中濃度は約20分で一定水準に達して頭打ちになり、ヒトで「濃度を上げれば効果が上がる」という用量反応はまだ確立していません。水素は空気中で4%以上になると燃焼範囲に入るため、量の話は安全性の話とセットです。生成方式では、PEM（固体高分子膜）式は電解液を使わず純水だけで水素と酸素を膜で分けて発生させるため、電解液の交換や漏れの心配がないのが特長です。<b>自社ETERNA製品（Hydro Force II／HF1000）はこのPEM式で、HF2は水素のみを供給する分離型です。</b>本機は医療機器ではなく、病気の治療や予防を目的とした製品ではありません。</p>
+</div>
+
+<h3 class="sub">コピーして使える文案</h3>
+<h4>文案1：社内共有メモ</h4>
+<div class="copybox"><pre id="copy1">水素吸入の「量」と方式について
+・「発生量（mL/min）が多ければ多いほど効果が高い」は、現在のヒト研究では証明されていません。ヒトの用量反応曲線は未確立です。
+・用量は FiH₂（実際に吸う濃度%）×時間で決まります。鼻カニューレでは発生量÷分時換気量（安静時 約6,000〜8,000 mL/min）が上限の目安で、実際はさらに下がります。
+・血中濃度は約20分でプラトーに達し（Ono 2012）、止めると数分〜十数分で下がります。
+・水素の爆発範囲は空気中4〜75 vol%。「100%だから安全」「酸素が混ざっているから安全」は誤りです。
+・PEM式は電解液不要・純水のみ・ガス分離が特長ですが、膜劣化や純水管理が前提です。自社製品（HF2／HF1000）はPEM式で、HF2は水素のみを供給する分離型です。
+・本機は医療機器ではありません。効能効果を謳う表現は使用しないでください。</pre><button class="copy" data-target="copy1">コピーする</button></div>
+
+<h4>文案2：お客様向け60秒トーク</h4>
+<div class="copybox"><pre id="copy2">水素吸入の研究は2007年の動物研究から始まり、ヒトでは1〜4%程度の低濃度で、心停止後の患者さんなどを対象に病院で研究が進められてきました。
+血中の水素濃度は、吸入を始めて約20分で一定の水準に達し、止めると数分〜十数分で下がることが実測されています。だから研究では「濃度と時間」をセットで設計します。
+発生量は装置出口での発生量で、鼻カニューレでは呼吸に合わせて空気と混ざるため、実際に吸う濃度は呼吸の仕方で変わります。数字の定義は正直にお伝えします。
+高濃度の水素と酸素の混合ガスを使った研究も海外にはありますが、病院の管理下の研究であり、濃度が高いほど良いと証明されたわけではありません。
+効果の感じ方には個人差があり、最適な濃度や時間は研究でもまだ確立していません。まずは研究で使われてきた範囲の、無理のない使い方をご提案します。
+本機は医療機器ではありません。病気の治療や予防を目的とした製品ではありませんが、毎日のリフレッシュや休息時間のお供としてご提案しています。</pre><button class="copy" data-target="copy2">コピーする</button></div>
+
+<h4>文案3：ヒアリング質問</h4>
+<div class="copybox"><pre id="copy3">
+1. ご利用はご家庭／サロン・ジム等の業務用、どちらをお考えですか？
+2. 1回あたり、どれくらいの時間・頻度でお使いになる想定ですか？（研究では「濃度と時間」をセットで設計します）
+3. 設置場所の換気や、火気のない環境は確保できますか？（水素は空気中で4%以上になると燃焼範囲に入るガスのため、換気と火気厳禁をお願いしています）
+4. 安全設計（濃度管理／逆火防止／自動停止など）について、ご希望はありますか？
+5. PEM方式の場合、純水・精製水のご用意と定期メンテナンスが必要になりますが、運用は可能ですか？
+6. 他方式と比較される場合、出口ガスの組成（純水素か水素／酸素混合か）、想定FiH₂の実測の有無、第三者測定の有無もあわせてご確認ください。</pre><button class="copy" data-target="copy3">コピーする</button></div>
+
+<h3 class="sub">展開前チェックリスト</h3>
+<ul class="checklist">
+<li>☐ 「量が多ければ効く」など、ヒト用量反応が未確立な内容を断定していないか</li>
+<li>☐ 発生量（mL/min）を「そのまま吸える量・濃度」と表現していないか</li>
+<li>☐ 「100%／75%以上だから爆発しない」「酸素が混ざっているから安全」と書いていないか</li>
+<li>☐ 疾病の治療・予防・改善などの効能効果を謳っていないか（医療機器ではない）</li>
+<li>☐ 「厚労省が認めた治療法」「先進医療で認められている（現在形）」と書いていないか（先進医療Bは2022年に取り下げ済み）</li>
+<li>☐ PEMについて「副生成物は一切出ない」と断定していないか（膜劣化時は前提が崩れる）</li>
+<li>☐ 他方式を根拠なく「危険」と断定していないか</li>
+<li>☐ 数値・研究名に出典が付いているか／出典一覧と照合したか</li>
+<li>☐ 換気・火気厳禁などの安全上の注意を併記したか</li>
 </ul>
-</section>
+<p class="small">印刷／PDF保存：ブラウザの印刷機能でそのまま印刷できます（印刷時はタブを切り替えずに全タブの内容が出力される設定です。ただし「詳しく読む」等の折りたたみ部分は、印刷前に開いておくと確実です）。</p>
+</div>
 
-<section id="ng" class="ng">
-<h2>⚠ 10. 言ってはいけない／根拠が薄い表現リスト</h2>
-<table>
-<tr><th>表現</th><th>なぜダメか</th></tr>
-<tr><td>「水素は多ければ多いほど効く」「業界最大量だから一番効く」</td><td>ヒト用量反応は未確立。優良誤認のリスク</td></tr>
-<tr><td>「1,000mL/minの水素をそのまま吸えます」「濃度100%を吸入」</td><td>鼻カニューレでは空気希釈されFiH₂は別物。事実と異なる</td></tr>
-<tr><td>「100%／75%以上だから爆発しません」</td><td>着火実験で100%発生器の爆発が報告済み。危険な誤り</td></tr>
-<tr><td>「酸素が混ざっているから安全です」</td><td>酸素富化は燃焼範囲を広げる方向。安全の根拠にならない</td></tr>
-<tr><td>「がん／アトピー／認知症が治る・予防できる」「活性酸素を除去して若返る」</td><td>非医療機器での効能効果表示＝薬機法抵触のおそれ。類似表示で消費者庁の措置命令先例あり（2021年、水素水生成器4社、景品表示法）</td></tr>
-<tr><td>「厚労省が認めた治療法です」「先進医療で認められています（現在形）」</td><td>先進医療Bは2022年に取り下げ済み。現在形で言うと事実誤認</td></tr>
-<tr><td>「HYBRID IIで効果が証明されました」</td><td>主要評価項目は有意差なし（p=0.15、早期終了）。「証明」は過大</td></tr>
-<tr><td>「PEMだから副生成物は一切出ません」</td><td>膜劣化時は前提が崩れる。「分離設計で混入を防いでいます」が正確</td></tr>
-<tr><td>「他方式は塩素まみれで危険です」</td><td>膜なし製品でも基準内だった査読実測がある。自社優位の断定は根拠薄</td></tr>
-<tr><td>「水素水の○倍吸えるから○倍効く」</td><td>量の比較を効果の比較にすり替える表現。用量反応未確立</td></tr>
-<tr><td>「余分な水素は全部排出されるので、いくら吸っても絶対安全」</td><td>呼気排出は薬物動態として正しいが、「絶対安全」の根拠にはならない。燃焼リスクは別問題</td></tr>
-<tr><td>「医師も使っているから効きます」</td><td>使用事実から効能を暗示する表現は薬機法上の暗示的標ぼうに当たるおそれ</td></tr>
-</table>
-</section>
+<div class="band alt">
+<h2 class="sec">営業トークで使える正確なまとめ</h2>
+<div class="talkcard">「水素吸入の研究は2007年の動物研究から始まり、ヒトでは<b>1〜4%程度の低濃度</b>で、心停止後の患者さんなどを対象に病院で研究が進められてきました」</div>
+<div class="talkcard">「血中の水素濃度は、吸入を始めて<b>約20分で一定の水準に達し</b>、止めると数分〜十数分で下がることが実測されています。だから研究では『濃度と時間』をセットで設計します」（Ono 2012）</div>
+<div class="talkcard">「当社の発生量は○○mL/minです。これは<b>装置出口での発生量</b>で、鼻カニューレでは呼吸に合わせて空気と混ざるため、実際に吸う濃度は呼吸の仕方で変わります。数字の定義は正直にお伝えします」</div>
+<div class="talkcard">「高濃度の水素と酸素の混合ガスを使った研究も海外にはありますが、<b>病院の管理下の研究</b>であり、濃度が高いほど良いと証明されたわけではありません」</div>
+<div class="talkcard">「水素は空気中で<b>4%以上になると燃焼範囲</b>に入るガスです。当機は（※製品の実態に合わせて）濃度管理／逆火防止／自動停止などの安全設計を採用しています。ご使用時は換気と火気厳禁をお願いします」</div>
+<div class="talkcard">「PEM（固体高分子膜）方式なので、<b>水酸化カリウムのような電解液は使いません。純水だけで、水素と酸素を膜で分けて発生させます</b>。電解液の交換や漏れの心配がないのが特長です」</div>
+<div class="talkcard">「効果の感じ方には個人差があり、<b>最適な濃度や時間は研究でもまだ確立していません</b>。まずは研究で使われてきた範囲の、無理のない使い方をご提案します」</div>
+<div class="talkcard">「本機は医療機器ではありません。<b>病気の治療や予防を目的とした製品ではありません</b>が、毎日のリフレッシュや休息時間のお供としてご提案しています」</div>
+</div>
 
-<section id="unverified">
-<h2>確認できなかったこと（Could not verify）</h2>
-<ul>
-<li>個別の市販吸入器（特定メーカー・型番）の実測FiH₂、副生成物濃度、スタック寿命：使命に型番指定がなく、メーカー公表値以外の第三者実測が乏しいため、本レポートでは方式一般論に留めた。特定製品の営業資料を作る場合は、その製品の第三者測定レポート入手が前提になる。</li>
-<li>Zheng 2021のH₂/O₂流量の細部（総流量かH₂分量か）は二次要約経由の確認であり、原典全文での再確認は未実施。</li>
-<li>Guan 2020 COVID-19試験の流量は論文本文（6 L/min）と登録情報（3 L/min）で記載が異なることを確認したのみで、どちらが実施値かは確定できなかった。</li>
-<li>「吸入環境実証値10%」という閾値（MiZ提唱）は、古典的な爆発下限4%とは別の、利害関係メーカー側の提案概念であり、公的規格として採用された事実は確認できなかった。本文では採用していない。</li>
+<div class="band" style="background:var(--ng-bg)">
+<h2 class="sec" style="color:var(--ng)">⚠ 言ってはいけない／根拠が薄い表現リスト</h2>
+<div class="nggrid">
+<div class="ngcard"><b>「水素は多ければ多いほど効く」「業界最大量だから一番効く」</b>ヒト用量反応は未確立。優良誤認のリスク。</div>
+<div class="ngcard"><b>「1,000mL/minの水素をそのまま吸えます」「濃度100%を吸入」</b>鼻カニューレでは空気希釈されFiH₂は別物。事実と異なる。</div>
+<div class="ngcard"><b>「100%／75%以上だから爆発しません」</b>着火実験で100%発生器の爆発が報告済み。危険な誤り。</div>
+<div class="ngcard"><b>「酸素が混ざっているから安全です」</b>酸素富化は燃焼範囲を広げる方向。安全の根拠にならない。</div>
+<div class="ngcard"><b>「がん／アトピー／認知症が治る・予防できる」「活性酸素を除去して若返る」</b>非医療機器での効能効果表示＝薬機法抵触のおそれ。類似表示で消費者庁の措置命令先例あり（2021年、水素水生成器4社、景品表示法）。</div>
+<div class="ngcard"><b>「厚労省が認めた治療法です」「先進医療で認められています（現在形）」</b>先進医療Bは2022年に取り下げ済み。現在形で言うと事実誤認。</div>
+<div class="ngcard"><b>「HYBRID IIで効果が証明されました」</b>主要評価項目は有意差なし（p=0.15、早期終了）。「証明」は過大。</div>
+<div class="ngcard"><b>「PEMだから副生成物は一切出ません」</b>膜劣化時は前提が崩れる。「分離設計で混入を防いでいます」が正確。</div>
+<div class="ngcard"><b>「他方式は塩素まみれで危険です」</b>膜なし製品でも基準内だった査読実測がある。自社優位の断定は根拠薄。</div>
+<div class="ngcard"><b>「水素水の○倍吸えるから○倍効く」</b>量の比較を効果の比較にすり替える表現。用量反応未確立。</div>
+<div class="ngcard"><b>「余分な水素は全部排出されるので、いくら吸っても絶対安全」</b>呼気排出は薬物動態として正しいが、「絶対安全」の根拠にはならない。燃焼リスクは別問題。</div>
+<div class="ngcard"><b>「医師も使っているから効きます」</b>使用事実から効能を暗示する表現は薬機法上の暗示的標ぼうに当たるおそれ。</div>
+</div>
+<details>
+<summary>詳しく読む：分野別「言えること／言えないこと」（健康・美容・スポーツ）</summary>
+<h4>健康ウェルネス</h4>
+<ul class="tight">
+<li>言える（研究紹介として条件を正確に付記すれば）：「メタボリックシンドロームの成人60名を対象とした24週間の二重盲検RCTで、高濃度水素水（1日 &gt;5.5ミリモル）群ではコレステロールや血糖等の指標にプラセボとの差が報告されています（LeBaron et al. 2020）」のように、対象・人数・投与方法・濃度・期間をセットで紹介すること。</li>
+<li>言える：「脂質に関するメタ分析では、総コレステロール・LDLに小〜中等度の低下が報告されています（Todorovic et al. 2023）」と、効果量が小さいことと併記すること。「健常者38名のRCTでは抗酸化指標は全体では群間差がなく、30歳以上の層でのみ差がみられました（Sim et al. 2020）」のように否定的部分も含めること。</li>
+<li>言えない：「糖尿病・メタボが治る／予防できる」「コレステロールが下がる（製品の効能として）」等の疾病治療・予防の標ぼう。水素水の結果を根拠に「水素吸入で代謝が改善する」と言うこと（投与方法のすり替え）。「抗酸化作用で老化を防ぐ」「疲れが取れる」「よく眠れるようになる」等の断定。</li>
 </ul>
+<h4>美容・皮膚</h4>
+<ul class="tight">
+<li>言える（研究紹介として）：「水素水入浴については、6名を対象とした3か月の観察で首のしわの評価が改善した例が報告されていますが、対照群のない小規模研究です（Kato et al. 2012）」のように規模と限界を必ず併記すること。「顔面皮膚を評価した6か月のRCTでは、水素水飲用と対照で皮膚所見に差はありませんでした（Zanini et al. 2021）」という否定的事実。</li>
+<li>言える（疾患研究の紹介として。美容製品の効能表示に転用は不可）：「乾癬患者を対象とした水素水入浴の対照試験（75名、8週間）でPASI改善率に差が報告されています（Zhu et al. 2018）」。</li>
+<li>言える（化粧品区分の製品であれば）：厚労省が定める化粧品の効能の範囲56項目内の表現（例：「肌を整える」「皮膚にうるおいを与える」「乾燥による小ジワを目立たなくする」※56番目はガイドラインに基づく試験で効果を確認した場合に限る）。</li>
+<li>言えない：「シミが消える／薄くなる」「しわが改善する」「若返る」「コラーゲンが増える」（コラーゲン増加は細胞実験の結果）。「紫外線ダメージを防ぐ」。「アトピー性皮膚炎に効く」。「水素吸入で美肌になる」（吸入の美容ヒト研究自体が確認できていない）。</li>
+</ul>
+<h4>スポーツ</h4>
+<ul class="tight">
+<li>言える：「メタ分析では、水素摂取により運動時の主観的疲労感（RPE）と血中乳酸が小さく低下した一方、VO₂maxや持久パフォーマンスには差がなかったと報告されています（Zhou et al. 2023；2024年メタ分析）」と陽性・陰性の両方をセットで紹介すること。「エリートフィンスイマー12名のクロスオーバー試験では、水素水摂取後にCKと筋肉痛がプラセボより低かったと報告されています（Sládečková et al. 2024）」のように対象を区別すること。吸入は「運動後の水素ガス吸入（約4%、60分）を検討した研究が8名で報告されています（Shibayama et al. 2020）」という研究存在の紹介まで。</li>
+<li>言えない：「運動パフォーマンスが上がる」「筋力がつく」「持久力が向上する」（メタ分析で有意差なし／trivial）。「筋肉痛が治る／回復が早くなる」と一般化すること。「乳酸が溜まらない」「疲労回復」を製品の効能として断定すること。エリート対象の小規模試験を一般の運動者向け製品の効果としてそのまま宣伝すること。</li>
+</ul>
+<p class="small">前提（薬機法）：承認・認証を受けていない製品については、疾病の治療・予防や身体機能への効能効果を広告・表示できません（薬機法第66条は虚偽・誇大広告を禁じ、第68条は未承認医薬品等の広告を禁じます）。機能性表示食品・特定保健用食品・栄養機能食品は、それぞれ届出・許可・規格の範囲内でのみ機能表示が可能であり、水素に関する届出表示が認められているわけではありません。これは法的助言ではなく、実際の広告表現は製品区分を確認のうえ専門家・行政窓口で確認してください。参考：<a href="https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000179263.pdf">厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」</a></p>
+</details>
+</div>
 </section>
+</div><!-- /tabwrap -->
 
-<section id="sources">
-<h2>出典一覧</h2>
-<p class="small">一次／査読・公的機関を中心に記載。アクセスはいずれも2026年12月9日（index経由）。</p>
-<ol>
+<section class="band">
+<h2 class="sec">出典一覧</h2>
+<details>
+<summary>用量・安全性・方式の出典（18件）</summary>
+<ol class="tight">
 <li>Ohsawa et al., Nature Medicine 2007（要約DB）― <a href="https://h2research.org/ArticleDetails/MHID-7700658">https://h2research.org/ArticleDetails/MHID-7700658</a></li>
 <li>Ono et al., Medical Gas Research 2012;2:21 ― <a href="https://link.springer.com/article/10.1186/2045-9912-2-21">https://link.springer.com/article/10.1186/2045-9912-2-21</a></li>
-<li>Tamura et al. (HYBRID II), eClinicalMedicine 2023 (PMC) ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/</a></li>
-<li>Cole et al., Critical Care Explorations 2021 (PMC) ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/">https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/</a></li>
-<li>Guan et al., Journal of Thoracic Disease 2020 (PMC) ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/</a></li>
+<li>Tamura et al. (HYBRID II), eClinicalMedicine 2023 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10030910/</a></li>
+<li>Cole et al., Critical Care Explorations 2021 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/">https://pmc.ncbi.nlm.nih.gov/articles/PMC8505337/</a></li>
+<li>Guan et al., Journal of Thoracic Disease 2020 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7330772/</a></li>
 <li>Zheng et al., Respiratory Research 2021（要旨転載）― <a href="https://docslib.org/download/9595494/hydrogen-oxygen-therapy-for-the-treatment-of-an-acute-exacerbation">https://docslib.org/download/9595494/hydrogen-oxygen-therapy-for-the-treatment-of-an-acute-exacerbation</a></li>
 <li>Ichikawa et al., Medical Gas Research 2023;13:43-48 ― <a href="https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.344972~guidelines-for-the-selection-of-hydrogen-gas-inhalers-based">https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.344972~guidelines-for-the-selection-of-hydrogen-gas-inhalers-based</a></li>
 <li>Hatae &amp; Miwa, Medical Gas Research 2021 ― <a href="https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.311496~electrolytic-hydrogen-generating-bottle-supplies-drinking">https://www.ovid.com/jnls/mgar/fulltext/10.4103/2045-9912.311496~electrolytic-hydrogen-generating-bottle-supplies-drinking</a></li>
@@ -630,15 +964,70 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 <li>McGraw Hill, Oxygen Supply Systems（鼻カニューレとFiO₂）― <a href="https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998">https://accessanesthesiology.mhmedical.com/content.aspx?bookid=3399&sectionid=282993998</a></li>
 <li>Molecular Hydrogen Institute, Concentration and Solubility of H2 ― <a href="https://molecularhydrogeninstitute.org/concentration-and-solubility-of-h2/">https://molecularhydrogeninstitute.org/concentration-and-solubility-of-h2/</a></li>
 <li>国民生活センター 水素水テスト報道（家電Watch）― <a href="https://kaden.watch.impress.co.jp/docs/news/1035501.html">https://kaden.watch.impress.co.jp/docs/news/1035501.html</a></li>
-<li>呼吸器領域レビュー, Journal of Medical Gas Research系／Taylor &amp; Francis 2026 ― <a href="https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533">https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533</a></li>
+<li>呼吸器領域レビュー, Taylor &amp; Francis 2026 ― <a href="https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533">https://www.tandfonline.com/doi/full/10.1080/26895293.2026.2643533</a></li>
 <li>DOE技術目標の集計（H2Hub、産業用参考値）― <a href="https://h2hub.reneenergy.com/blog/pem-vs-alkaline-electrolyzer">https://h2hub.reneenergy.com/blog/pem-vs-alkaline-electrolyzer</a></li>
-<li>MiZ・慶應 プレスリリース 2026［利害関係資料として明記］― <a href="https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/">https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/</a></li>
+<li>MiZ・慶應 プレスリリース 2026［利害関係資料］― <a href="https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/">https://www.sankei.com/pressrelease/prtimes/JWD43NUVPVJEBNYAMVWUERTOS4/</a></li>
 <li>先進医療B取り下げ経緯（厚労省資料リンク付きメーカー解説）― <a href="https://www.ismz.co.jp/suiso-kihon/index.html">https://www.ismz.co.jp/suiso-kihon/index.html</a></li>
 </ol>
-<p class="small">※本文中で言及した追加の参照：Hydrogen safety（二次）<a href="https://en.wikipedia.org/wiki/Hydrogen_safety">https://en.wikipedia.org/wiki/Hydrogen_safety</a>／オスロ大学グループ総説の二次要約 <a href="https://unovita.com/ja/blogs/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/%E9%85%B8%E7%B4%A0%E3%81%A8%E6%B0%B4%E7%B4%A0%E3%81%AE%E5%90%B8%E5%85%A5-h2-o2-%E3%81%AE%E5%B7%AE">https://unovita.com/ja/blogs/ニュース/酸素と水素の吸入-h2-o2-の差</a>／PEM膜比較（業者・利害関係）<a href="https://www.olansgz.com/ja/dupont-n117-pem-vs-generic-membranes-hydrogen-water-machines/">https://www.olansgz.com/ja/dupont-n117-pem-vs-generic-membranes-hydrogen-water-machines/</a></p>
+</details>
+<details>
+<summary>健康・美容・スポーツの出典</summary>
+<p><b>健康ウェルネス</b></p>
+<ul class="tight">
+<li>LeBaron et al. 2020 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7102907/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7102907/</a></li>
+<li>Sim et al. 2020 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7376192/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7376192/</a></li>
+<li>Kajiyama et al. 2008 ― <a href="https://pubmed.ncbi.nlm.nih.gov/19083400/">https://pubmed.ncbi.nlm.nih.gov/19083400/</a></li>
+<li>Mizuno et al. 2017 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5806445/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5806445/</a></li>
+<li>Zanini et al. 2021 ― <a href="https://pubmed.ncbi.nlm.nih.gov/34601077/">https://pubmed.ncbi.nlm.nih.gov/34601077/</a></li>
+<li>Electrolyzed Hydrogen Water RCT 2024 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10886336/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10886336/</a></li>
+<li>Todorovic et al. 2023（脂質メタ分析）― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9967957/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9967957/</a></li>
+<li>脂質メタ分析（過体重・肥満、13 RCT）― <a href="https://pubmed.ncbi.nlm.nih.gov/41888952/">https://pubmed.ncbi.nlm.nih.gov/41888952/</a></li>
+<li>Dhillon et al. 2024（システマティックレビュー）― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10816294/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10816294/</a></li>
+</ul>
+<p><b>美容・皮膚</b></p>
+<ul class="tight">
+<li>Kato et al. 2012 ― <a href="https://pubmed.ncbi.nlm.nih.gov/22070900/">https://pubmed.ncbi.nlm.nih.gov/22070900/</a></li>
+<li>Asada et al. 2019 ― <a href="https://rcastoragev2.blob.core.windows.net/1afe9dd633ec84cda8a8f2f3049fd478/PMC6607864.pdf">https://rcastoragev2.blob.core.windows.net/1afe9dd633ec84cda8a8f2f3049fd478/PMC6607864.pdf</a></li>
+<li>Tanaka &amp; Miwa 2022 ― <a href="https://www.mdpi.com/2673-4141/3/2/11">https://www.mdpi.com/2673-4141/3/2/11</a></li>
+<li>Zhu et al. 2018 ― <a href="https://pubmed.ncbi.nlm.nih.gov/29795283/">https://pubmed.ncbi.nlm.nih.gov/29795283/</a></li>
+<li>Hu et al. 2024 ― <a href="https://www.sciencedirect.com/science/article/pii/S2212958823000848">https://www.sciencedirect.com/science/article/pii/S2212958823000848</a></li>
+<li>Debkowska et al. 2025 ― <a href="https://pubmed.ncbi.nlm.nih.gov/40563361/">https://pubmed.ncbi.nlm.nih.gov/40563361/</a></li>
+<li>Chilicka et al. 2021 ― <a href="https://pubmed.ncbi.nlm.nih.gov/33535651/">https://pubmed.ncbi.nlm.nih.gov/33535651/</a></li>
+</ul>
+<p><b>スポーツ</b></p>
+<ul class="tight">
+<li>Aoki et al. 2012 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3395574/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3395574/</a></li>
+<li>Botek et al. 2022 ― <a href="https://pubmed.ncbi.nlm.nih.gov/33555824/">https://pubmed.ncbi.nlm.nih.gov/33555824/</a></li>
+<li>Sládečková et al. 2024 ― <a href="https://pubmed.ncbi.nlm.nih.gov/38681143/">https://pubmed.ncbi.nlm.nih.gov/38681143/</a></li>
+<li>Zhou et al. 2024 ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11491356/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11491356/</a></li>
+<li>Shibayama et al. 2020 ― <a href="https://pubmed.ncbi.nlm.nih.gov/33380581/">https://pubmed.ncbi.nlm.nih.gov/33380581/</a></li>
+<li>Short-term H2 inhalation 2019, Biology of Sport ― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6945053/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6945053/</a></li>
+<li>Kawamura et al. 2018 ― <a href="https://doi.org/10.3390/antiox7100127">https://doi.org/10.3390/antiox7100127</a></li>
+<li>Zhou et al. 2023（メタ分析）― <a href="https://pubmed.ncbi.nlm.nih.gov/36819697/">https://pubmed.ncbi.nlm.nih.gov/36819697/</a></li>
+<li>2024（パフォーマンス・メタ分析）― <a href="https://pubmed.ncbi.nlm.nih.gov/38903627/">https://pubmed.ncbi.nlm.nih.gov/38903627/</a></li>
+<li>Li et al. 2024（酸化ストレス・メタ分析）― <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10999621/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10999621/</a></li>
+</ul>
+<p><b>薬機法（公的機関）</b></p>
+<ul class="tight">
+<li>厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」― <a href="https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000179263.pdf">https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000179263.pdf</a></li>
+</ul>
+<p class="small">他社製品比較の製品別出典は「他社製品比較」タブ内にあります。いずれも2026年12月9日に確認。</p>
+</details>
+<details>
+<summary>確認できなかったこと（Could not verify）</summary>
+<ul class="tight">
+<li>個別の市販吸入器（特定メーカー・型番）の実測FiH₂、副生成物濃度、スタック寿命：メーカー公表値以外の第三者実測が乏しいため、方式一般論に留めました。特定製品の営業資料を作る場合は、その製品の第三者測定レポート入手が前提になります。</li>
+<li>Zheng 2021のH₂/O₂流量の細部（総流量かH₂分量か）は二次要約経由の確認であり、原典全文での再確認は未実施。</li>
+<li>Guan 2020 COVID-19試験の流量は論文本文（6 L/min）と登録情報（3 L/min）で記載が異なることを確認したのみで、どちらが実施値かは確定できませんでした。</li>
+<li>「吸入環境実証値10%」という閾値（MiZ提唱）は、利害関係メーカー側の提案概念であり、公的規格として採用された事実は確認できなかったため本文では採用していません。</li>
+<li>水素吸入の美容研究：吸入を投与方法とし美容・皮膚を主要評価項目とするヒト研究は確認できませんでした（本調査の検索範囲での結論であり、存在しないことの完全な証明ではありません）。</li>
+<li>睡眠を主要評価項目とした水素水／吸入の質の高いRCTは特定できませんでした。睡眠に関する所見は副次評価項目レベルです。</li>
+<li>Tanaka &amp; Miwa 2022の溶存水素濃度は原論文の単位表記に注意が必要なため、本ページでは数値の単位を断定せず条件のみ記載しています。</li>
+</ul>
+</details>
 </section>
 
-<footer>水素吸入ガイド（社内資料・商談前の確認用）｜出典レポート調査日：2026年12月9日｜本ページは医療機器の効能効果を示すものではありません。</footer>
+<footer>水素吸入器ガイド（社内資料・商談前の確認用）｜出典レポート調査日：2026年12月9日｜本ページは医療機器の効能効果を示すものではありません。</footer>
 </div>
 
 <script>
@@ -659,12 +1048,10 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
       tab.addEventListener('click',function(){
         tabs.forEach(function(t){t.setAttribute('aria-selected','false');});
         tab.setAttribute('aria-selected','true');
-        // hide sibling panels: panels are following elements until next .tabs or section end
         var panel=document.getElementById(tab.getAttribute('data-panel'));
         if(!panel)return;
         var parent=panel.parentElement;
         parent.querySelectorAll('.tabpanel').forEach(function(p){
-          // only toggle panels belonging to this tab group
           var belongs=false;
           tabs.forEach(function(t){if(t.getAttribute('data-panel')===p.id)belongs=true;});
           if(belongs)p.classList.remove('active');
