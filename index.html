@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>水素吸入器ガイド｜量の考え方とPEM式・他方式の比較（社内資料）</title>
+<title>水素吸入器ガイド｜発生量と発生方式について（社内資料）</title>
 <style>
 :root{
   --teal:#0e7c86; --teal-dark:#0a5a62; --teal-bg:#e6f4f5;
@@ -184,6 +184,72 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
   .hero .badge{border-color:#999}
   button.copy{display:none}
 }
+
+/* ===== STEPテーマカラー ===== */
+#bt-basics{--sc:#2563eb;--scd:#1e40af;--st:#eaf1fe}
+#bt-dose{--sc:#0d9488;--scd:#0f766e;--st:#e6f6f3}
+#bt-method{--sc:#7c3aed;--scd:#6d28d9;--st:#f1eafe}
+#bt-own{--sc:#ea580c;--scd:#c2410c;--st:#fdeee1}
+#bt-ind{--sc:#db2777;--scd:#be185d;--st:#fdeaf3}
+#bt-comp{--sc:#475569;--scd:#334155;--st:#edf1f5}
+#bt-kit{--sc:#1e3a5f;--scd:#16283f;--st:#e8edf4}
+.bigpanel{background:var(--st);border-radius:18px;padding:10px 12px 16px;margin:0 -12px}
+.stephead{display:flex;align-items:center;gap:12px;background:var(--sc);color:#fff;border-radius:12px;padding:11px 18px;margin:4px 0 0;box-shadow:0 2px 6px rgba(20,40,50,.15)}
+.stephead .sno{font-size:1.3rem;font-weight:800;letter-spacing:.05em;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 12px;white-space:nowrap}
+.stephead .stt{font-size:1.22rem;font-weight:800}
+.bigpanel h2.sec,.bigpanel h3.sub{color:var(--scd)}
+.bigpanel .kicker{color:var(--sc)}
+.bigpanel a{color:var(--scd)}
+.bigpanel .card{border-top:4px solid var(--sc);border-left-color:var(--sc) !important}
+.bigpanel .card h4,.bigpanel .card .big{color:var(--scd)}
+.bigpanel details summary{color:var(--scd)}
+.bigpanel .chip:not(.gray):not(.amber):not(.red){background:var(--st);color:var(--scd)}
+.bigpanel th{background:var(--st);color:var(--scd)}
+.bigpanel table.cmp th:first-child{background:var(--st)}
+.bigpanel .rcard{border-left:5px solid var(--sc)}
+.bigpanel .talkcard{border-left-color:var(--sc)}
+.bigpanel .calc{border-color:var(--sc)}
+.bigpanel .calc .result{color:var(--scd)}
+.bigpanel .formula{background:var(--st)}
+.bigpanel button.copy{background:var(--sc)}
+.bigpanel .tabs.small .tab{border-color:var(--sc);color:var(--scd)}
+.bigpanel .tabs.small .tab[aria-selected="true"]{background:var(--sc);border-color:var(--sc);color:#fff}
+
+/* 大タブ：STEP色ドット＋アクティブ塗り */
+.bigtabs-wrap .tab{--tc:#5a6b6e;--tcd:#44585c;border-color:var(--tc);color:var(--tcd)}
+.bigtabs-wrap .tab:nth-child(1){--tc:#2563eb;--tcd:#1e40af}
+.bigtabs-wrap .tab:nth-child(2){--tc:#0d9488;--tcd:#0f766e}
+.bigtabs-wrap .tab:nth-child(3){--tc:#7c3aed;--tcd:#6d28d9}
+.bigtabs-wrap .tab:nth-child(4){--tc:#ea580c;--tcd:#c2410c;border-width:2.5px}
+.bigtabs-wrap .tab:nth-child(5){--tc:#db2777;--tcd:#be185d}
+.bigtabs-wrap .tab:nth-child(6){--tc:#475569;--tcd:#334155}
+.bigtabs-wrap .tab:nth-child(7){--tc:#1e3a5f;--tcd:#16283f}
+.bigtabs-wrap .tab::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tc);margin-right:7px;vertical-align:-1px}
+.bigtabs-wrap .tab[aria-selected="true"]{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 3px 8px rgba(20,40,50,.25)}
+.bigtabs-wrap .tab[aria-selected="true"]::before{background:#fff}
+
+/* ロードマップ：STEP色チップ */
+.roadmap .step{--rc:#5a6b6e;--rcd:#44585c;border-top:4px solid var(--rc)}
+.roadmap .step:nth-child(1){--rc:#2563eb;--rcd:#1e40af}
+.roadmap .step:nth-child(2){--rc:#0d9488;--rcd:#0f766e}
+.roadmap .step:nth-child(3){--rc:#7c3aed;--rcd:#6d28d9}
+.roadmap .step:nth-child(4){--rc:#ea580c;--rcd:#c2410c}
+.roadmap .step:nth-child(5){--rc:#db2777;--rcd:#be185d}
+.roadmap .step:nth-child(6){--rc:#475569;--rcd:#334155}
+.roadmap .step:nth-child(7){--rc:#1e3a5f;--rcd:#16283f}
+.roadmap .step .sn{background:var(--rc)}
+.roadmap .step.final .sn{background:var(--rc)}
+.roadmap .step b{color:var(--rcd)}
+
+/* 結論カード：対応STEPの色ドット */
+.concl .card{position:relative}
+.concl .card::after{content:"";position:absolute;top:16px;right:16px;width:13px;height:13px;border-radius:50%;background:#0d9488}
+.concl .card.c3::after{background:#475569}
+
+@media print{
+  .bigpanel{background:#fff;margin:0;padding:0}
+  .stephead,.roadmap .step .sn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -192,8 +258,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <header class="hero">
 <span class="badge">社内資料・商談前の確認用</span><span class="badge">調査日：2026年12月9日</span>
 <h1>水素吸入器ガイド</h1>
-<p class="subtitle">量の考え方とPEM式・他方式の比較（社内資料）</p>
-<p class="lead">水素吸入器について、用量の考え方・研究エビデンス・安全性・生成方式・他社製品を、査読論文や公式公表値などの出典付きで整理しました。まず下の「結論3カード」だけ読めば要点は終わります。新しく入るメンバー向けに、STEP1「水素とは」から順番に学べる構成にしています。</p>
+<p class="subtitle">発生量と発生方式について（社内資料）</p>
+<p class="lead">水素吸入器について、用量の考え方・研究エビデンス・安全性・発生方式・他社製品を、査読論文や公式公表値などの出典付きで整理しました。まず下の「結論3カード」だけ読めば要点は終わります。新しく入るメンバー向けに、STEP1「水素とは」から順番に学べる構成にしています。</p>
 </header>
 
 <div class="concl">
@@ -222,8 +288,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 
 <div class="roadmap" aria-label="新メンバー学習ロードマップ">
 <div class="step"><span class="sn">STEP1</span><b>水素とは</b>基礎・研究の出発点・取り入れ方・安全性の基礎</div>
-<div class="step"><span class="sn">STEP2</span><b>量の真実</b>「多ければ良いのか」と濃度・安全性</div>
-<div class="step"><span class="sn">STEP3</span><b>方式比較</b>PEM式とその他の方式</div>
+<div class="step"><span class="sn">STEP2</span><b>発生量について</b>「多ければ良いのか」と濃度・安全性</div>
+<div class="step"><span class="sn">STEP3</span><b>発生方式について</b>PEM式とその他の方式</div>
 <div class="step"><span class="sn">STEP4</span><b>自社製品</b>HF2／HF1000のスペックと維持費</div>
 <div class="step"><span class="sn">STEP5</span><b>業界別エビデンス</b>医療・健康・美容・スポーツの研究</div>
 <div class="step"><span class="sn">STEP6</span><b>他社製品比較</b>メーカー公表値での比べ方</div>
@@ -235,8 +301,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <div class="bigtabs-wrap">
 <div class="tabs" role="tablist" aria-label="大分類">
 <button class="tab" role="tab" aria-selected="true" data-panel="bt-basics">STEP1 水素とは</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="bt-dose">STEP2 量の真実</button>
-<button class="tab" role="tab" aria-selected="false" data-panel="bt-method">STEP3 方式比較</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="bt-dose">STEP2 発生量について</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="bt-method">STEP3 発生方式について</button>
 <button class="tab" role="tab" aria-selected="false" data-panel="bt-own">STEP4 自社製品</button>
 <button class="tab" role="tab" aria-selected="false" data-panel="bt-ind">STEP5 業界別エビデンス</button>
 <button class="tab" role="tab" aria-selected="false" data-panel="bt-comp">STEP6 他社製品比較</button>
@@ -246,6 +312,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 
 <!-- ================= STEP1 水素とは ================= -->
 <section class="tabpanel bigpanel active" id="bt-basics" role="tabpanel">
+<div class="stephead"><span class="sno">STEP1</span><span class="stt">水素とは</span></div>
 <div class="band">
 <p class="kicker">STEP1 ― 基礎</p>
 <h2 class="sec">水素とは ― まずここから</h2>
@@ -266,7 +333,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <li>同論文でも<b>明確な用量依存性は示されておらず</b>、要約データベースでも「dose-dependent effect: No」と整理されています。「4%＞2%＞1%と単調に効く」は原典からも言えません。</li>
 <li>後続のヒト研究が1〜4%程度の低濃度で設計されてきた背景には、この原典の踏襲があります（STEP2「低濃度が多い理由」参照）。</li>
 </ul>
-<p class="src">出典：<a href="https://h2research.org/ArticleDetails/MHID-7700658">h2research.org 要約</a>／原典 DOI 10.1038/nm1577（Ohsawa et al., Nature Medicine 2007）。研究カードはSTEP2「量の真実」の「低濃度研究」にあります。</p>
+<p class="src">出典：<a href="https://h2research.org/ArticleDetails/MHID-7700658">h2research.org 要約</a>／原典 DOI 10.1038/nm1577（Ohsawa et al., Nature Medicine 2007）。研究カードはSTEP2「発生量について」の「低濃度研究」にあります。</p>
 </div>
 
 <div class="band">
@@ -287,12 +354,13 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <div class="card"><h4>1〜3%は下限の内側</h4><p>爆発下限（4%）未満に収まる濃度帯で、病院での研究の主流です。ただし装置内部や漏洩部の局所濃度管理は別途必要です。</p></div>
 <div class="card"><h4>出口が高濃度＝安全、ではない</h4><p>出口が100%や66%のガスも、空気と混ざる過程で必ず4〜75%の帯を通過します。「濃度が高いから爆発しない」は誤りです。</p></div>
 </div>
-<p class="small">詳しくはSTEP2「量の真実」の「安全性 ― 物差しは『濃度』」で、濃度帯ごとの見方と着火実験の報告まで整理しています。出典：<a href="https://inchem.org/documents/icsc/icsc/eics0001.htm">ICSC 0001 Hydrogen</a></p>
+<p class="small">詳しくはSTEP2「発生量について」の「安全性 ― 物差しは『濃度』」で、濃度帯ごとの見方と着火実験の報告まで整理しています。出典：<a href="https://inchem.org/documents/icsc/icsc/eics0001.htm">ICSC 0001 Hydrogen</a></p>
 </div>
 </section>
 
-<!-- ================= 量の真実 ================= -->
+<!-- ================= 発生量について ================= -->
 <section class="tabpanel bigpanel" id="bt-dose" role="tabpanel">
+<div class="stephead"><span class="sno">STEP2</span><span class="stt">発生量について</span></div>
 
 <div class="band">
 <p class="kicker">STEP2 ― 用量テーマのまとめ</p>
@@ -313,7 +381,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 </div>
 
 <div class="band alt">
-<h2 class="sec">量の考え方 ― 「量」を決める4要素</h2>
+<h2 class="sec">発生量の考え方 ― 「量」を決める4要素</h2>
 <div class="cards">
 <div class="card"><h4>装置の発生量</h4><p class="big">mL/min</p><p>装置出口で1分間に作るH₂の量。カタログスペックであり、<b>ユーザーが吸う量ではありません</b>。</p></div>
 <div class="card"><h4>装置出口濃度</h4><p class="big">vol%</p><p>純H₂なら100%、水電解の混合ガスならH₂約66%＋O₂約33%。「純度が高い」ことと「吸入濃度が高い」ことは別です。</p></div>
@@ -503,11 +571,12 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 </div>
 </section>
 
-<!-- ================= 方式比較 ================= -->
+<!-- ================= 発生方式について ================= -->
 <section class="tabpanel bigpanel" id="bt-method" role="tabpanel">
+<div class="stephead"><span class="sno">STEP3</span><span class="stt">発生方式について</span></div>
 <div class="band">
-<p class="kicker">STEP3 ― 方式の基礎</p>
-<h2 class="sec">方式比較 ― PEM式とその他の方式</h2>
+<p class="kicker">STEP3 ― 発生方式の基礎</p>
+<h2 class="sec">発生方式について ― PEM式とその他の方式</h2>
 <p>ポイントは「電解質が何か」と「水素と酸素を分離できるか」です。まず4枚のカードで全体像を掴んでください。</p>
 <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
 <div class="mcard m-pem"><h4>PEM／SPE式</h4>
@@ -593,6 +662,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 
 <!-- ================= STEP4 自社製品 ================= -->
 <section class="tabpanel bigpanel" id="bt-own" role="tabpanel">
+<div class="stephead"><span class="sno">STEP4</span><span class="stt">自社製品</span></div>
 <div class="band">
 <p class="kicker">STEP4 ― 自社製品</p>
 <h2 class="sec">自社製品 ― ハイドロフォースⅡ／ハイドロフォース1000</h2>
@@ -662,6 +732,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 
 <!-- ================= 業界別エビデンス ================= -->
 <section class="tabpanel bigpanel" id="bt-ind" role="tabpanel">
+<div class="stephead"><span class="sno">STEP5</span><span class="stt">業界別エビデンス</span></div>
 <div class="band">
 <p class="kicker">STEP5 ― 業界別の研究</p>
 <h2 class="sec">業界別エビデンスマップ ― 医療・健康・美容・スポーツ</h2>
@@ -674,7 +745,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 </div>
 <div class="subwrap">
 <div class="tabpanel active" id="ind-medical" role="tabpanel">
-<p>研究エビデンスの中心は医療分野です。ただし、ほぼすべて<b>病院内・患者対象・医療管理下</b>の研究であり、民生用吸入器がそのまま研究用になるわけではありません。ヒトの用量反応は未確立です（詳細は「量の真実」タブ）。</p>
+<p>研究エビデンスの中心は医療分野です。ただし、ほぼすべて<b>病院内・患者対象・医療管理下</b>の研究であり、民生用吸入器がそのまま研究用になるわけではありません。ヒトの用量反応は未確立です（詳細は「発生量について」タブ）。</p>
 <div class="tscroll"><table>
 <tr><th>研究</th><th>条件</th><th>結果・位置づけ</th></tr>
 <tr><td>Ohsawaら 2007（ラット）</td><td>1%、2%、4%（O₂ 30%と混合）を120分吸入</td><td>脳障害抑制を報告。用量依存性は明確でなく「dose-dependent effect: No」</td></tr>
@@ -865,6 +936,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 
 <!-- ================= 他社製品比較 ================= -->
 <section class="tabpanel bigpanel" id="bt-comp" role="tabpanel">
+<div class="stephead"><span class="sno">STEP6</span><span class="stt">他社製品比較</span></div>
 <div class="band">
 <p class="kicker">STEP6 ― 他社との比較</p>
 <h2 class="sec">他社製品比較（メーカー公表値）</h2>
@@ -1009,17 +1081,18 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 
 <!-- ================= 社内展開キット ================= -->
 <section class="tabpanel bigpanel" id="bt-kit" role="tabpanel">
+<div class="stephead"><span class="sno">実務編</span><span class="stt">社内展開キット</span></div>
 <div class="band">
 <p class="kicker">実務編 ― 展開・トーク・チェックリスト</p>
 <h2 class="sec">社内展開キット</h2>
 <h3 class="sub">30秒要約</h3>
 <div class="card" style="border-left:6px solid var(--teal)">
-<p>水素吸入の「量」は、装置の発生量（mL/min）ではなく、実際に吸う濃度 FiH₂（%）と時間で考えます。血中濃度は約20分で一定水準に達して頭打ちになり、ヒトで「濃度を上げれば効果が上がる」という用量反応はまだ確立していません。水素は空気中で4%以上になると燃焼範囲に入るため、量の話は安全性の話とセットです。生成方式では、PEM（固体高分子膜）式は電解液を使わず純水だけで水素と酸素を膜で分けて発生させるため、電解液の交換や漏れの心配がないのが特長です。<b>自社ETERNA製品（Hydro Force II／HF1000）はこのPEM式で、HF2は水素のみを供給する分離型です。</b>本機は医療機器ではなく、病気の治療や予防を目的とした製品ではありません。</p>
+<p>水素吸入の「量」は、装置の発生量（mL/min）ではなく、実際に吸う濃度 FiH₂（%）と時間で考えます。血中濃度は約20分で一定水準に達して頭打ちになり、ヒトで「濃度を上げれば効果が上がる」という用量反応はまだ確立していません。水素は空気中で4%以上になると燃焼範囲に入るため、量の話は安全性の話とセットです。発生方式では、PEM（固体高分子膜）式は電解液を使わず純水だけで水素と酸素を膜で分けて発生させるため、電解液の交換や漏れの心配がないのが特長です。<b>自社ETERNA製品（Hydro Force II／HF1000）はこのPEM式で、HF2は水素のみを供給する分離型です。</b>本機は医療機器ではなく、病気の治療や予防を目的とした製品ではありません。</p>
 </div>
 
 <h3 class="sub">よく聞かれる質問（当社の公式見解）</h3>
 <p class="small">以下は株式会社エテルナのパートナー向け公式見解です。出典：株式会社エテルナ「パートナー教育資料 2026」。当社の見解であり、査読研究の結論そのものではない点に注意してください。</p>
-<div class="talkcard"><b>Q. 1000ccの方が効くのか？違いは？</b><br>流量だけでは人体への効果は判断できません。当社の水中試験（37℃の水5Lへのバブリング実験）では、300cc/分と1,000cc/分で最終溶存量は同程度でした（「量の真実」タブの当社実験を参照）。</div>
+<div class="talkcard"><b>Q. 1000ccの方が効くのか？違いは？</b><br>流量だけでは人体への効果は判断できません。当社の水中試験（37℃の水5Lへのバブリング実験）では、300cc/分と1,000cc/分で最終溶存量は同程度でした（「発生量について」タブの当社実験を参照）。</div>
 <div class="talkcard"><b>Q. 水素・酸素混合ガス（HHO）の方が効くのか？</b><br>水素・酸素混合タイプ（HHO）の優位性を主張する声もありますが、その優位性を裏付ける科学的根拠はないとされます（当社パートナー資料の見解）。</div>
 
 <h3 class="sub">コピーして使える文案</h3>
