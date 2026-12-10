@@ -128,23 +128,6 @@ figure{margin:0}
 .m-pem{background:#0e7c86}.m-alk{background:#9c6b1e}.m-sei{background:#38618c}.m-single{background:#9c3d38}
 .mcard .chip{background:rgba(255,255,255,.2);color:#fff}
 
-/* bar chart */
-.barchart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-.barrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:9px 0}
-.barrow .blabel{font-size:.83rem;font-weight:700;line-height:1.35}
-.barrow .blabel span{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
-.btrack{background:#eef3f3;border-radius:6px;height:24px;position:relative;overflow:hidden}
-.bfill{height:100%;border-radius:6px 0 0 6px;display:flex;align-items:center}
-.bfill.pure{background:var(--teal)}
-.bfill.h2{background:var(--teal)}
-.bfill.o2{background:#9fc6cc}
-.bfill.unk{background:#8aa5ab}
-.bfill.pulse{background:repeating-linear-gradient(45deg,#c9d6d8,#c9d6d8 6px,#dde7e8 6px,#dde7e8 12px)}
-.bval{font-size:.8rem;font-weight:700;padding-left:8px;white-space:nowrap}
-.barrow.nobar .btrack{background:transparent;border:1.5px dashed #b9caca;display:flex;align-items:center;padding-left:10px;font-size:.8rem;color:var(--muted);height:auto;min-height:24px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;margin:8px 0}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
-
 /* tables */
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:.85rem}
@@ -171,7 +154,6 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 @media (max-width:640px){
   .concl{grid-template-columns:1fr}
   .hero h1{font-size:1.55rem}
-  .barrow{grid-template-columns:104px 1fr}
   body{font-size:15px}
 }
 @media print{
@@ -950,32 +932,6 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <div class="card" style="border-left:6px solid var(--teal)">
 <h4>自社製品の詳細はSTEP4へ</h4>
 <p>自社製品（ハイドロフォースⅡ／HF1000）の前提・スペック・メンテナンス・ランニングコスト試算は、STEP4「自社製品」タブに集約しています。この比較表では、他社製品と並べて確認できるよう自社2製品の行も残しています。</p>
-</div>
-
-<h3 class="sub">発生量の見え方 ― 定義で色分けした横棒グラフ</h3>
-<div class="barchart">
-<div class="legend">
-<span><i style="background:var(--teal)"></i>純水素量</span>
-<span><i style="background:#9fc6cc"></i>酸素分（混合ガス総量の内訳）</span>
-<span><i style="background:#8aa5ab"></i>定義が公表されていない流量</span>
-<span><i style="background:repeating-linear-gradient(45deg,#c9d6d8,#c9d6d8 3px,#dde7e8 3px,#dde7e8 6px)"></i>パルス最大値（連続値ではない）</span>
-</div>
-<div class="barrow"><div class="blabel">Suifeel<span>混合ガス総量で表示</span></div><div class="btrack"><div class="bfill" style="width:83.3%;padding:0"><div class="bfill h2" style="width:66.7%"></div><div class="bfill o2" style="width:33.3%"></div></div><span class="bval">総量3,000（水素2,000＋酸素1,000）</span></div></div>
-<div class="barrow"><div class="blabel">H2 OASYS 3000<span>混合ガス総量で表示（公式SNSのみ・製造元未特定）</span></div><div class="btrack"><div class="bfill" style="width:83.3%;padding:0"><div class="bfill h2" style="width:66.7%"></div><div class="bfill o2" style="width:33.3%"></div></div><span class="bval">総量3,000（水素2,000＋酸素1,000）</span></div></div>
-<div class="barrow"><div class="blabel">HYBO<span>定義は公表なし</span></div><div class="btrack"><div class="bfill" style="width:100%;padding:0"><div class="bfill unk" style="width:33.3%"></div><div class="bfill pulse" style="width:66.7%"></div></div><span class="bval">通常1,200／パルス最大3,600</span></div></div>
-<div class="barrow"><div class="blabel">ETERNA HF1000<span>自社・PEM方式／水素＋酸素を供給</span></div><div class="btrack"><div class="bfill pure" style="width:27.8%"></div><span class="bval">水素1,000cc/分（酸素500cc/分も供給）</span></div></div>
-<div class="barrow"><div class="blabel">ラ・サンテ<span>純水素と明記</span></div><div class="btrack"><div class="bfill pure" style="width:22.2%"></div><span class="bval">800</span></div></div>
-<div class="barrow"><div class="blabel">ETERNA HF2<span>自社・PEM式／水素のみ</span></div><div class="btrack"><div class="bfill pure" style="width:8.3%"></div><span class="bval">300</span></div></div>
-<div class="barrow"><div class="blabel">シェルスラン・プロ・ユー<span>純水素量</span></div><div class="btrack"><div class="bfill pure" style="width:8.3%"></div><span class="bval">300 ±5%</span></div></div>
-<div class="barrow"><div class="blabel">ドクターズマン H2JI1<span>純水素量</span></div><div class="btrack"><div class="bfill pure" style="width:6.9%"></div><span class="bval">250</span></div></div>
-<div class="barrow"><div class="blabel">Suilive SS-180<span>水素と酸素を分けて表示</span></div><div class="btrack"><div class="bfill" style="width:7.5%;padding:0"><div class="bfill h2" style="width:66.7%"></div><div class="bfill o2" style="width:33.3%"></div></div><span class="bval">水素180＋酸素90</span></div></div>
-<div class="barrow"><div class="blabel">フレスカ FRESCA150<span>水素と酸素を分けて表示</span></div><div class="btrack"><div class="bfill" style="width:6.3%;padding:0"><div class="bfill h2" style="width:66.7%"></div><div class="bfill o2" style="width:33.3%"></div></div><span class="bval">水素150＋酸素75</span></div></div>
-<div class="barrow"><div class="blabel">リタエアー<span>純水素量</span></div><div class="btrack"><div class="bfill pure" style="width:2.8%"></div><span class="bval">100</span></div></div>
-<div class="barrow"><div class="blabel">ルルドハイドロフィクス<span>カニューラ先端の測定値と明示</span></div><div class="btrack"><div class="bfill pure" style="width:1.3%"></div><span class="bval">48</span></div></div>
-<div class="barrow"><div class="blabel">KENCOS4<span>携帯型・最大値</span></div><div class="btrack"><div class="bfill pure" style="width:0.6%"></div><span class="bval">最大8</span></div></div>
-<div class="barrow nobar"><div class="blabel">スイソニア FRJ-003<span>バーにできません</span></div><div class="btrack">流量の公表なし ― 濃度表示のみ（3,000〜10,000ppm＝0.3〜1.0%。別箇所では2.4vol%とも記載があり食い違い）</div></div>
-<div class="barrow nobar"><div class="blabel">水活<span>バーにできません</span></div><div class="btrack">「/分」表示ではない ― 1袋で約30分間に2,500〜2,800mL（時間あたり総量。/分への換算はメーカーもしていない）</div></div>
-<p class="small"><b>⚠ このグラフは「単純比較できる」という意味ではありません。</b>純水素量・混合ガス総量・濃度のみ表示・時間あたり総量・パルス最大値など、物差し自体が製品ごとに異なります。バーの長さの大小で優劣は判断できません。定義の違いの具体例は下の「詳しく読む」にあります。数値はすべてメーカー公表値（2026年12月9日確認。追加3製品は2026年12月10日確認で、H2 OASYS 3000のみブランド公式SNSの公表値）です。</p>
 </div>
 
 <h3 class="sub">メイン比較表（自社ETERNA 2製品＋他社13製品）</h3>
