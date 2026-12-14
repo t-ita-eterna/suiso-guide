@@ -34,15 +34,6 @@ ul.tight li{margin:3px 0}
 .notice{background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:.9rem}
 .notice b{color:#8a6d1a}
 
-/* conclusion cards */
-.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
-.concl .card{background:#fff;border-radius:14px;padding:16px 16px 12px;border-top:6px solid var(--teal);box-shadow:0 2px 8px rgba(10,90,98,.08)}
-.concl .card.c2{border-top-color:#2b6cb0}
-.concl .card.c3{border-top-color:var(--orange)}
-.concl .num{display:inline-block;background:var(--teal-bg);color:var(--teal-dark);font-weight:700;border-radius:999px;padding:0 10px;font-size:.78rem;margin-bottom:6px}
-.concl .card h3{margin:2px 0 6px;font-size:1.02rem;line-height:1.45}
-.concl .card p{font-size:.88rem;color:#33474b;margin:0}
-
 /* roadmap */
 .roadmap{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
 .roadmap .step{flex:1 1 128px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem;color:var(--muted)}
@@ -152,7 +143,6 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 .kicker{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--teal);margin:0}
 
 @media (max-width:640px){
-  .concl{grid-template-columns:1fr}
   .hero h1{font-size:1.55rem}
   body{font-size:15px}
 }
@@ -223,13 +213,6 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 .roadmap .step.final .sn{background:var(--rc)}
 .roadmap .step b{color:var(--rcd)}
 
-/* 結論カード：対応STEPの色ドット */
-.concl .card{position:relative}
-.concl .card::after{content:"";position:absolute;top:16px;right:16px;width:13px;height:13px;border-radius:50%;background:#0d9488}
-.concl .card.c1::after{background:#db2777}
-.concl .card.c3::after{background:#7c3aed}
-.concl .card.c3::before{content:"";position:absolute;top:16px;right:34px;width:13px;height:13px;border-radius:50%;background:#ea580c}
-
 @media print{
   .bigpanel{background:#fff;margin:0;padding:0}
   .stephead,.roadmap .step .sn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -243,26 +226,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <span class="badge">社内資料・商談前の確認用</span><span class="badge">調査日：2026年12月9日</span>
 <h1>水素吸入器ガイド</h1>
 <p class="subtitle">発生量と発生方式について（社内資料）</p>
-<p class="lead">水素吸入器について、用量の考え方・研究エビデンス・安全性・発生方式・他社製品を、査読論文や公式公表値などの出典付きで整理しました。まず下の「結論3カード」だけ読めば要点は終わります。新しく入るメンバー向けに、STEP1「水素とは」から順番に学べる構成にしています。</p>
+<p class="lead">水素吸入器について、用量の考え方・研究エビデンス・安全性・発生方式・他社製品を、査読論文や公式公表値などの出典付きで整理しました。新しく入るメンバー向けに、STEP1「水素とは」から順番に学べる構成にしています。</p>
 </header>
 
-<div class="concl">
-<div class="card c1">
-<span class="num">結論 1</span>
-<h3>効果は「証明済み」ではない</h3>
-<p>水素吸入器は医療機器ではなく、ヒトでの有効性は研究途上。だから誇大な売り方をしない。これが全ての前提です。</p>
-</div>
-<div class="card c2">
-<span class="num">結論 2</span>
-<h3>発生量の数字は鵜呑みにしない</h3>
-<p>多ければ良いと証明されておらず、血中濃度は約20分で頭打ち。しかも各社の数字は定義（純水素か、酸素との混合総量か）がバラバラで単純比較できません。</p>
-</div>
-<div class="card c3">
-<span class="num">結論 3</span>
-<h3>選ぶ基準は「量」より「方式と続けやすさ」</h3>
-<p>発生方式（自社ETERNAはPEM式で、水素と酸素を分離する）、メンテナンスとランニングコスト、サポート体制で比べます。</p>
-</div>
-</div>
 
 <div class="notice"><b>⚠ ご注意（必ずお読みください）</b><br>
 ・本ページは<b>社内資料・商談前の確認用</b>です。<br>
@@ -279,7 +245,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:26px}
 <div class="step"><span class="sn">STEP6</span><b>他社製品比較</b>メーカー公表値での比べ方</div>
 <div class="step final"><span class="sn">実務編</span><b>社内展開キット</b>トーク・文案・チェックリスト</div>
 </div>
-<p class="small" style="margin:2px 0 0">📌 <b>新しく入るメンバーへ：</b>このページは学習順に並んでいます。上の結論3カードで全体像を掴んだら、STEP1から順にタブを進めてください。</p>
+<p class="small" style="margin:2px 0 0">📌 <b>新しく入るメンバーへ：</b>このページは学習順に並んでいます。STEP1から順にタブを進めてください。</p>
 
 <div class="tabwrap">
 <div class="bigtabs-wrap">
